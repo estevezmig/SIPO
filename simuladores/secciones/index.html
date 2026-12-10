@@ -163,6 +163,7 @@ details{border-top:1px solid var(--line);padding:11px 0 0;margin-top:11px}detail
     <p>Para aluminio se emplea la tabla del fabricante Miguélez (XLPE, 10–300 mm², aire 40 °C; terreno 25 °C, 2,5 K·m/W, 0,7 m). Se emplean la tabla simplificada para cobre no enterrado de la Guía-BT-19, las tablas para métodos enterrados D1/D2 de UNE-HD 60364-5-52, las condiciones de coordinación de la Guía-BT-22 y los criterios de las Guías-BT-Anexos 2 y 3. El resultado es didáctico: un proyecto real debe considerar además las ITC particulares, el conductor de protección y neutro, armónicos, selectividad, arranque, puesta a tierra, condiciones reales del terreno y datos del fabricante.</p>
     <p><a href="recursos/infografia-cortocircuitos.pdf" target="_blank" rel="noopener">Infografía · cortocircuitos F–N, F–F y 3F (PDF) ↗</a></p><p>El método de impedancias compara F–N, F–F y 3F con los equivalentes introducidos. No es un cálculo completo por componentes simétricas: supone fases iguales, impedancias equivalentes de fase y retorno conocidas y ausencia de aportaciones de otras fuentes. Con t común se compara I²t; para tiempos distintos debe verificarse cada defecto con la curva o energía pasante de la protección.</p><ul><li><a href="https://library.e.abb.com/public/e7db50d2e351a1e6c125704b00296284/1SDC010001D0203.pdf#page=105" target="_blank" rel="noopener">ABB · tipos de cortocircuito, §6.2, pp. 204–205</a></li><li><a href="https://www.electrical-installation.org/enwiki/3-phase_short-circuit_current_(Isc)_at_any_point_within_a_LV_installation" target="_blank" rel="noopener">Schneider Electric · cálculo por impedancias</a></li><li><a href="https://www.boe.es/eli/es/rd/2002/08/02/842/con" target="_blank" rel="noopener">REBT consolidado · BOE</a></li><li><a href="https://industria.gob.es/Calidad-Industrial/seguridadindustrial/instalacionesindustriales/baja-tension/Documents/bt/guia_bt_19_feb09R2.pdf" target="_blank" rel="noopener">Guía-BT-19 · intensidades y caídas</a></li><li><a href="https://industria.gob.es/Calidad-Industrial/seguridadindustrial/instalacionesindustriales/baja-tension/Documents/bt/guia_bt_anexo_3_sep03R1.pdf" target="_blank" rel="noopener">Guía-BT-Anexo 3 · método abreviado de cortocircuito</a></li><li><a href="https://www.miguelez.com/descargas/categoria14/intensidades-maximas-admisibles-es.pdf" target="_blank" rel="noopener">Tabla UNE-HD 60364-5-52 · métodos enterrados D1/D2</a></li><li><a href="recursos/designaciones-cables.pdf" target="_blank" rel="noopener">Tabla de designaciones normalizadas</a></li><li><a href="https://industria.gob.es/Calidad-Industrial/seguridadindustrial/instalacionesindustriales/baja-tension/Documents/bt/guia_bt_22_oct05R1.pdf" target="_blank" rel="noopener">Guía-BT-22 · sobreintensidades</a></li><li><a href="https://industria.gob.es/Calidad-Industrial/seguridadindustrial/instalacionesindustriales/baja-tension/Paginas/guia-tecnica-aplicacion.aspx" target="_blank" rel="noopener">Índice oficial de guías y anexos</a></li></ul>
   </section>
+  <section class="card"><h2>Guardar trabajo</h2><div class="preset-row"><button type="button" id="saveSectionJson">Guardar JSON</button><button type="button" id="loadSectionJson">Abrir JSON</button><input id="sectionJsonFile" type="file" accept=".json,application/json" hidden></div></section>
 </div>
 </main>
 <footer class="author">Miguel Estévez Ferreiro</footer>
@@ -443,6 +444,37 @@ function renderSteps(m,s,inom,ev){
  else html+='<p>Con fusible gG, la verificación del tiempo de desconexión requiere la curva tiempo-corriente del modelo elegido.</p>';
  $("steps").innerHTML=html;
 }
+
+
+const savedFieldIds=[...ids,"dropMode","cableDesignation"];
+$("saveSectionJson").addEventListener("click",()=>{
+ const fields=Object.fromEntries(savedFieldIds.map(id=>[id,$(id).value]));
+ const data={tipo:"calculo-secciones",version:1,campos:fields,seleccion:{seccion:manualSection,calibre:manualIn}};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+ const link=document.createElement("a");link.href=url;link.download="calculo_secciones.json";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+$("loadSectionJson").addEventListener("click",()=>$("sectionJsonFile").click());
+$("sectionJsonFile").addEventListener("change",async event=>{
+ const input=event.currentTarget,file=input.files[0];if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  if(data.tipo!=="calculo-secciones"||data.version!==1||!data.campos||typeof data.campos!=="object"||Array.isArray(data.campos))throw new Error("Archivo de cálculo de secciones no válido");
+  if(savedFieldIds.some(id=>typeof data.campos[id]!=="string"))throw new Error("Faltan datos de la instalación");
+  const selection=data.seleccion;
+  if(!selection||![selection.seccion,selection.calibre].every(value=>value===null||(typeof value==="number"&&Number.isFinite(value))))throw new Error("La selección guardada no es válida");
+  for(const id of savedFieldIds.filter(id=>id!=="cableDesignation")){
+   const field=$(id),value=data.campos[id];
+   if(field.tagName==="SELECT"&&![...field.options].some(option=>option.value===value))throw new Error("Opción desconocida en "+id);
+  }
+  for(const id of savedFieldIds.filter(id=>id!=="cableDesignation"))$(id).value=data.campos[id];
+  lastDropMode=$("dropMode").value;
+  manualSection=selection.seccion;manualIn=selection.calibre;
+  updateDesignationOptions();
+  if([...$("cableDesignation").options].some(option=>option.value===data.campos.cableDesignation))$("cableDesignation").value=data.campos.cableDesignation;
+  render();
+ }catch(error){alert("No se pudo abrir el archivo: "+error.message)}
+ finally{input.value=""}
+});
 
 function resetChoice(){manualSection=null;manualIn=null}
 ids.forEach(id=>$(id).addEventListener("input",()=>{resetChoice();render()}));
