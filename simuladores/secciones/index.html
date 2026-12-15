@@ -176,7 +176,7 @@ $("accessForm").addEventListener("submit",async event=>{
  let digest;
  try{digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(candidate))),byte=>byte.toString(16).padStart(2,"0")).join("");}
  catch{$("accessError").textContent="No se pudo verificar el acceso. Abra el simulador desde su dirección HTTPS.";return;}
- if(digest!=="8638ecde8f905bf36eb0263ec54fa38c8aba8332f62e314c69f3a213139ae5ab"){$("accessError").textContent="Contraseña incorrecta. Inténtalo de nuevo.";$("accessPassword").focus();return;}
+ if(!["8638ecde8f905bf36eb0263ec54fa38c8aba8332f62e314c69f3a213139ae5ab","84de9eff22927d96ecc12ee3cdf31d9099562bcb8d793a74a27c3641a9762bdf"].includes(digest)){$("accessError").textContent="Contraseña incorrecta. Inténtalo de nuevo.";$("accessPassword").focus();return;}
  $("accessError").textContent="";$("accessGate").hidden=true;$("simulatorMain").hidden=false;$("accionesInforme").hidden=false;$("system").focus();render();
 });
 
