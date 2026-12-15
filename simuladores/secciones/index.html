@@ -17,7 +17,7 @@ button{border:1px solid #a9bfda;background:#edf4ff;border-radius:8px;color:#1544
 .intro{background:#eaf2fb;border-left:4px solid var(--blue);padding:11px 13px;border-radius:7px}.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.metric{background:var(--soft);border:1px solid #e2e9f1;border-radius:10px;padding:12px;min-width:0}.metric span{display:block;color:var(--muted);font-size:.8rem}.metric strong{display:block;font-size:1.18rem;margin-top:2px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .verdict{display:flex;align-items:center;gap:12px;padding:15px;border-radius:11px;border:1px solid}.verdict.ok{background:#e9f7f0;border-color:#a9dbc4}.verdict.warn{background:#fff5e8;border-color:#efc48d}.verdict.bad{background:#fff0ef;border-color:#f1b4ae}.verdict-icon{font-size:1.55rem}.verdict strong{display:block}.verdict p{margin:2px 0 0;color:#4e5b6c}
 .criteria{display:grid;gap:9px}.criterion{display:grid;grid-template-columns:minmax(150px,.8fr) minmax(310px,2fr) minmax(145px,.7fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}.criterion.bad{background:#fff0ef;border-color:#f1b4ae}.criterion.ok{background:#f3fbf7;border-color:#b7dfca}.fault-note{background:#fff5e8;border-left:3px solid #efc48d;padding:7px 9px;margin-bottom:9px;font-family:system-ui,sans-serif;color:#78460a}.criterion.warn{background:#fff5e8;border-color:#efc48d}.status.warn,.tag.warn{background:#ffedd5;color:#92400e}.criterion.info{background:#f1f5ff;border-color:#bdccef}.criterion>div{padding:12px;border-right:1px solid var(--line)}.criterion>div:last-child{border-right:0}.criterion-title{font-weight:750}.criterion-number{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#dceaff;color:#174f8d;margin-right:7px}.criterion-formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.86rem}.criterion-formula a{color:#175ea8;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.criterion-min{display:block;margin-top:5px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted)}.criterion-selected{text-align:center}.criterion-selected strong{display:block;font-size:1.05rem}.status{display:inline-block;border-radius:999px;padding:3px 8px;font-size:.76rem;font-weight:750;margin-top:5px}.status.ok{background:#dcf3e7;color:#096543}.status.bad{background:#fee4e2;color:#a2251c}.status.info{background:#e8efff;color:#2852a1}.eq{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#f4f7fb;border-radius:7px;padding:8px 9px;margin:7px 0;overflow-wrap:anywhere;color:#29384e}
-.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.flow div{background:#f4f7fb;border:1px solid var(--line);border-radius:9px;padding:10px;text-align:center;font-size:.84rem}.flow b{display:block;color:var(--blue);font-size:1rem;margin-bottom:2px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.flow label{display:block;cursor:pointer;background:#f4f7fb;border:1px solid var(--line);border-radius:9px;padding:10px;text-align:center;font-size:.84rem}.flow input[type="checkbox"]{width:auto;accent-color:var(--blue);margin:0 5px 0 0;vertical-align:middle}.flow label:has(input:not(:checked)){background:#e5e7eb;color:#4b5563}.criterion.off{background:#e5e7eb;border-color:#c4c9d0;color:#374151}.criterion.off .criterion-number,.status.off,.tag.off,.report-check-head .off{background:#d1d5db;color:#374151}.pending-criteria{margin:8px 0;padding:10px 12px;border-left:4px solid #d97706;background:#fff5e8;color:#78460a;border-radius:6px}.flow b{display:block;color:var(--blue);font-size:1rem;margin-bottom:2px}
 .choice-panel{display:grid;grid-template-columns:repeat(2,minmax(160px,230px)) auto;gap:10px;align-items:end;margin:14px 0}.choice-panel .field{margin:0}.choice-panel button{height:41px}.method-link{display:inline-block;margin-top:5px;color:#175ea8;font-size:.85rem}
 .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:9px}table{border-collapse:collapse;width:100%;min-width:760px;font-size:.84rem}th,td{padding:8px 9px;border-bottom:1px solid #e5ebf1;text-align:right;white-space:nowrap}th{background:#edf3f9;color:#34465d;position:sticky;top:0;z-index:1}th:first-child,td:first-child{text-align:left}tr:last-child td{border-bottom:0}tr.selected{background:#eaf7f1;font-weight:650}tr.rejected{color:#7b8796}.tag{display:inline-block;border-radius:999px;padding:2px 7px;font-size:.75rem;background:#eef2f6}.tag.ok{background:#dff3e9;color:#0d6949}.tag.bad{background:#fee7e5;color:#9f2b23}.tag.info{background:#e8efff;color:#2852a1}
 details{border-top:1px solid var(--line);padding:11px 0 0;margin-top:11px}details summary{cursor:pointer;font-weight:700}.sources a{color:#175ea8}.author{max-width:1360px;margin:0 auto;padding:0 20px 22px;text-align:right;font-size:.75rem;color:var(--muted)}
@@ -154,9 +154,9 @@ details{border-top:1px solid var(--line);padding:11px 0 0;margin-top:11px}detail
 </aside>
 
 <div class="body">
-  <section class="card"><h2>Cómo decide el simulador</h2><div class="intro">No existe una única fórmula que dé la sección final. Se ensayan las secciones normalizadas y se elige la primera que supera las comprobaciones calculables. Los resultados se refieren al defecto y a las hipótesis del método seleccionado.</div><div class="flow"><div><b>1</b>Caída de tensión</div><div><b>2</b>Intensidad máxima admisible</div><div><b>3</b>Iᵦ ≤ Iₙ ≤ I𝓏</div><div><b>4</b>Cortocircuito</div></div></section>
-  <section class="card"><h2>Comprobaciones</h2><p class="note">Cada fila muestra la sección mínima exigida por ese criterio y comprueba la sección elegida en el apartado siguiente.</p><div id="criteria" class="criteria"></div></section>
-  <section class="card"><h2>Resultado recomendado</h2><div id="verdict" class="verdict" aria-live="polite"></div><div class="choice-panel"><div class="field"><label for="selectedSection">Sección seleccionada</label><select id="selectedSection"></select></div><div class="field"><label for="selectedIn">Calibre Iₙ</label><select id="selectedIn"></select></div><button id="autoChoice" type="button">Restablecer recomendación</button></div><div id="summary" class="summary"></div></section>
+  <section class="card"><h2>Cómo decide el simulador</h2><div class="intro">No existe una única fórmula que dé la sección final. Se elige la primera sección normalizada que supera los criterios activados. Los criterios desactivados se calculan igualmente, pero no condicionan la selección. La recomendación será provisional hasta verificarlos.</div><div class="flow" role="group" aria-label="Criterios vinculantes"><label><b><input type="checkbox" id="criterion1" checked>1</b>Caída de tensión</label><label><b><input type="checkbox" id="criterion2" checked>2</b>Intensidad máxima admisible</label><label><b><input type="checkbox" id="criterion3" checked>3</b>Iᵦ ≤ Iₙ ≤ I𝓏</label><label><b><input type="checkbox" id="criterion4" checked>4</b>Cortocircuito</label></div></section>
+  <section class="card"><h2>Comprobaciones</h2><p class="note">Cada fila muestra la sección mínima exigida y comprueba la sección elegida. En gris se muestran los criterios desactivados: sus cálculos son informativos y no vinculantes.</p><div id="criteria" class="criteria"></div></section>
+  <section class="card"><h2>Resultado recomendado</h2><div id="verdict" class="verdict" aria-live="polite"></div><div id="pendingCriteria" class="pending-criteria" aria-live="polite" hidden></div><div class="choice-panel"><div class="field"><label for="selectedSection">Sección seleccionada</label><select id="selectedSection"></select></div><div class="field"><label for="selectedIn">Calibre Iₙ</label><select id="selectedIn"></select></div><button id="autoChoice" type="button">Restablecer recomendación</button></div><div id="summary" class="summary"></div></section>
   <section class="card"><h2>Comparación de secciones normalizadas</h2><p class="note">La tabla permite ver por qué se descarta cada sección. I𝓏 ya incluye los factores de corrección introducidos.</p><div class="table-wrap"><table><thead><tr><th>Sección</th><th>I𝓏 (A)</th><th>ΔU</th><th>Protección</th><th>Icc mín. final</th><th>Resultado</th></tr></thead><tbody id="sectionRows"></tbody></table></div></section>
   <section class="card"><h2>Desarrollo paso a paso</h2><div id="steps"></div></section>
   <section class="card sources"><h2>Base reglamentaria y alcance</h2>
@@ -317,9 +317,13 @@ function impedanceExplanation(a,detail=false){
  return html;
 }
 function impedanceThermalComparison(m,k){
- return '<br>Con el mismo tiempo de corte t = '+fmt(m.time,3)+' s y k = '+fmt(k,0)+':<br>'+m.impedanceCalc.values.map(v=>'S '+v.name+' = '+fmt(v.a,2)+' · √'+fmt(m.time,3)+' / '+fmt(k,0)+' = '+fmt(v.a*Math.sqrt(m.time)/k,2)+' mm²').join('<br>')+'<br><strong>Gobierna '+m.impedanceCalc.worst.name+': se adopta la mayor sección térmica.</strong> La sección normalizada final también debe cumplir caída de tensión, I𝓏, coordinación y disparo mínimo.<br>El tiempo adoptado debe cubrir los tres defectos; si varía, deben compararse sus I²t o la energía pasante del fabricante.';
+ return '<br>Con el mismo tiempo de corte t = '+fmt(m.time,3)+' s y k = '+fmt(k,0)+':<br>'+m.impedanceCalc.values.map(v=>'S '+v.name+' = '+fmt(v.a,2)+' · √'+fmt(m.time,3)+' / '+fmt(k,0)+' = '+fmt(v.a*Math.sqrt(m.time)/k,2)+' mm²').join('<br>')+'<br><strong>Gobierna '+m.impedanceCalc.worst.name+': se adopta la mayor sección térmica.</strong> Para una verificación completa, la sección normalizada final también debe cumplir caída de tensión, I𝓏, coordinación y disparo mínimo.<br>El tiempo adoptado debe cubrir los tres defectos; si varía, deben compararse sus I²t o la energía pasante del fabricante.';
 }
 
+const criterionNames=["Caída de tensión","Intensidad máxima admisible","Coordinación con la protección","Cortocircuito"];
+const criterionIds=[1,2,3,4].map(n=>"criterion"+n);
+const activeCriteria=()=>criterionIds.map(id=>$(id).checked);
+function pendingMessages(active){return active.flatMap((on,i)=>on?[]:["Pendiente de verificar criterio "+(i+1)+" · "+criterionNames[i]])}
 function evaluateChoice(m,row,inom){
  if(!row||!row.available||!Number.isFinite(inom))return{dropOk:false,ampOk:false,protectionOk:false,shortOk:false,minTripOk:false,allOk:false,i2:NaN,reasons:["Selección incompleta"]};
  const i2=m.ptype==="breaker"?1.45*inom:fuseI2(inom),magFactor=m.curve==="B"?5:m.curve==="C"?10:20;
@@ -327,8 +331,9 @@ function evaluateChoice(m,row,inom){
  const protectionOk=m.ib<=inom+1e-9&&inom<=row.iz+1e-9&&i2<=1.45*row.iz+1e-9;
  const minTripOk=m.ptype==="fuse"?null:row.sc.minEnd>=magFactor*inom;
  const shortOk=m.breakingOk&&row.sc.thermalOk&&(minTripOk!==false);
- const reasons=[];if(!dropOk)reasons.push("Caída excesiva");if(!ampOk)reasons.push("Iᵦ > I𝓏");if(m.ib>inom+1e-9)reasons.push("Iₙ < Iᵦ");if(inom>row.iz+1e-9)reasons.push("Iₙ > I𝓏");if(i2>1.45*row.iz+1e-9)reasons.push("I₂/If > 1,45 I𝓏");if(!m.breakingOk)reasons.push("Poder de corte insuficiente");if(!row.sc.thermalOk)reasons.push("No soporta I²t");if(minTripOk===false)reasons.push("Icc mín. insuficiente");
- return{dropOk,ampOk,protectionOk,shortOk,minTripOk,allOk:dropOk&&ampOk&&protectionOk&&shortOk,i2,magFactor,reasons};
+ const [c1,c2,c3,c4]=m.active;
+ const reasons=[];if(c1&&!dropOk)reasons.push("Caída excesiva");if(c2&&!ampOk)reasons.push("Iᵦ > I𝓏");if(c3){if(m.ib>inom+1e-9)reasons.push("Iₙ < Iᵦ");if(inom>row.iz+1e-9)reasons.push("Iₙ > I𝓏");if(i2>1.45*row.iz+1e-9)reasons.push("I₂/If > 1,45 I𝓏");}if(c4){if(!m.breakingOk)reasons.push("Poder de corte insuficiente");if(!row.sc.thermalOk)reasons.push("No soporta I²t");if(minTripOk===false)reasons.push("Icc mín. insuficiente");}
+ return{dropOk,ampOk,protectionOk,shortOk,minTripOk,allOk:m.active.some(Boolean)&&[dropOk,ampOk,protectionOk,shortOk].every((ok,i)=>!m.active[i]||ok),i2,magFactor,reasons};
 }
 function model(){
  const system=$("system").value,u=system==="mono"?230:400,cosPhi=Math.max(.01,Math.min(1,val("cosPhi"))),mode=$("loadMode").value;
@@ -343,8 +348,9 @@ function model(){
   return{section,available:true,iz,drop,sc,dropOk:drop.drop<=limitV+1e-9,ampOk:ib<=iz+1e-9};
  });
  const minBreaking=Math.max(role==="iga"?4.5:0,breakingCaps.find(v=>v>=maxOrigin)??Infinity),breakingOk=Number.isFinite(minBreaking),ratings=ptype==="breaker"?breakerRatings:fuseRatings;
- const m={system,u,cosPhi,mode,ib,power,dropMode,limitInput,limitV,limitPct,length,method,insulation,designation,x,correction,ptype,curve,iccMode,sourceCalc,abbreviatedCalc,impedanceCalc,maxOrigin,minOrigin,time,role,data,minBreaking,breakingOk,ratings,auto:null};
- outer:for(const row of data){if(!row.available)continue;for(const inom of ratings){const ev=evaluateChoice(m,row,inom);if(ev.allOk){m.auto={row,inom,ev};break outer;}}}
+ const m={system,u,cosPhi,mode,ib,power,dropMode,limitInput,limitV,limitPct,length,method,insulation,designation,x,correction,ptype,curve,iccMode,sourceCalc,abbreviatedCalc,impedanceCalc,maxOrigin,minOrigin,time,role,data,minBreaking,breakingOk,ratings,active:activeCriteria(),auto:null};
+ const orderedRatings=m.active[2]?ratings:[...ratings.filter(n=>n>=ib),...ratings.filter(n=>n<ib)];
+ outer:for(const row of data){if(!row.available)continue;for(const inom of orderedRatings){const ev=evaluateChoice(m,row,inom);if(ev.allOk){m.auto={row,inom,ev};break outer;}}}
  return m;
 }
 function minimums(m,inom){
@@ -353,7 +359,7 @@ function minimums(m,inom){
  const short=m.breakingOk?(m.data.find(r=>{if(!r.available||!r.sc.thermalOk)return false;if(m.ptype==="fuse")return true;const factor=m.curve==="B"?5:m.curve==="C"?10:20;return r.sc.minEnd>=factor*inom;})||null):null;
  return{drop,amp,protection,short};
 }
-function criterionRow(number,title,cls,status,formula,minText,selected){return'<div class="criterion '+cls+'"><div class="criterion-title"><span class="criterion-number">'+number+'</span>'+esc(title)+'</div><div class="criterion-formula">'+formula+'<span class="criterion-min">'+minText+'</span></div><div class="criterion-selected"><span>Sección elegida</span><strong>'+fmt(selected,1)+' mm²</strong><span class="status '+cls+'">'+esc(status)+'</span></div></div>'}
+function criterionRow(number,title,cls,status,formula,minText,selected){if(!$(criterionIds[number-1]).checked){cls="off";status="Desactivado · "+status+" (informativo)";}return'<div class="criterion '+cls+'"><div class="criterion-title"><span class="criterion-number">'+number+'</span>'+esc(title)+'</div><div class="criterion-formula">'+formula+'<span class="criterion-min">'+minText+'</span></div><div class="criterion-selected"><span>Sección elegida</span><strong>'+fmt(selected,1)+' mm²</strong><span class="status '+cls+'">'+esc(status)+'</span></div></div>'}
 function renderCriteria(m,row,inom,ev){
  const mins=minimums(m,inom),minText=r=>r?'Sección mínima requerida: <strong>'+fmt(r.section,1)+' mm²</strong>':'No existe una sección válida en la tabla.',limit=fmt(m.limitV,2)+' V ('+fmt(m.limitPct,2)+' %)';
  const gamma=row.drop.gamma,powerFactor=m.system==="mono"?2:1,theoreticalDropSection=powerFactor*m.power*1000*m.length/(gamma*m.u*m.limitV);
@@ -383,6 +389,7 @@ function renderCriteria(m,row,inom,ev){
  html+=criterionRow(4,"Cortocircuito",shortCls,shortStatus,shortFormula,minText(mins.short),row.section);$("criteria").innerHTML=html;
 }
 function render(){
+ const pending=pendingMessages(activeCriteria());$("pendingCriteria").hidden=!pending.length;$("pendingCriteria").innerHTML=pending.map(message=>"<div>"+esc(message)+"</div>").join("");
  updateDesignationOptions();
  const isTri=$("system").value==="tri";
  $("impedanceOption").hidden=!isTri;$("impedanceOption").disabled=!isTri;
@@ -416,15 +423,17 @@ function render(){
  if(m.sourceCalc)$("transformerIccResult").innerHTML=transformerExplanation(m.sourceCalc);
  $("selectedSection").innerHTML=available.map(r=>'<option value="'+r.section+'">'+fmt(r.section,1)+' mm²</option>').join("");$("selectedSection").value=String(chosenSection);
  $("selectedIn").innerHTML=m.ratings.map(n=>'<option value="'+n+'">'+fmt(n,0)+' A</option>').join("");$("selectedIn").value=String(chosenIn);
- const isManual=manualSection!=null||manualIn!=null,fusePending=m.ptype==="fuse"&&ev.allOk;
- if(ev.allOk&&!fusePending){$("verdict").className="verdict ok";$("verdict").innerHTML='<div class="verdict-icon">✓</div><div><strong>'+(isManual?'La selección cumple con las hipótesis indicadas':'Configuración recomendada con las hipótesis indicadas')+': '+fmt(row.section,1)+' mm² y '+fmt(chosenIn,0)+' A</strong><p>'+(m.abbreviatedCalc?'Comprobación para defecto fase-neutro. ':'')+esc(ptype)+(m.ptype==="breaker"?' curva '+m.curve:'')+', con poder de corte mínimo '+fmt(m.minBreaking,1)+' kA.</p></div>'}
+ const isManual=manualSection!=null||manualIn!=null,fusePending=m.active[3]&&m.ptype==="fuse"&&ev.allOk;
+ if(!m.active.some(Boolean)){$("verdict").className="verdict warn";$("verdict").innerHTML='<div class="verdict-icon">i</div><div><strong>Sin recomendación: no hay criterios activados</strong><p>Los cálculos de la sección y el calibre mostrados son únicamente informativos.</p></div>'}
+ else if(ev.allOk&&pending.length){$("verdict").className="verdict warn";$("verdict").innerHTML='<div class="verdict-icon">i</div><div><strong>Selección provisional según los criterios activados: '+fmt(row.section,1)+' mm² y '+fmt(chosenIn,0)+' A</strong><p>No constituye una verificación completa de la instalación.'+(fusePending?' Debe verificarse la curva del fusible gG.':'')+'</p></div>'}
+ else if(ev.allOk&&!fusePending){$("verdict").className="verdict ok";$("verdict").innerHTML='<div class="verdict-icon">✓</div><div><strong>'+(isManual?'La selección cumple con las hipótesis indicadas':'Configuración recomendada con las hipótesis indicadas')+': '+fmt(row.section,1)+' mm² y '+fmt(chosenIn,0)+' A</strong><p>'+(m.abbreviatedCalc?'Comprobación para defecto fase-neutro. ':'')+esc(ptype)+(m.ptype==="breaker"?' curva '+m.curve:'')+', con poder de corte mínimo '+fmt(m.minBreaking,1)+' kA.</p></div>'}
  else if(fusePending){$("verdict").className="verdict warn";$("verdict").innerHTML='<div class="verdict-icon">i</div><div><strong>La selección cumple las comprobaciones calculables</strong><p>Debe verificarse el tiempo de actuación en la curva del fusible gG elegido.</p></div>'}
- else{$("verdict").className="verdict bad";$("verdict").innerHTML='<div class="verdict-icon">!</div><div><strong>La selección no cumple todos los criterios</strong><p>'+esc(ev.reasons.join(" · ")||"Revise los datos introducidos.")+'</p></div>'}
+ else{$("verdict").className="verdict bad";$("verdict").innerHTML='<div class="verdict-icon">!</div><div><strong>La selección no cumple los criterios activados</strong><p>'+esc(ev.reasons.join(" · ")||"Revise los datos introducidos.")+'</p></div>'}
  $("summary").innerHTML='<div class="metric"><span>Intensidad de diseño Iᵦ</span><strong>'+fmt(m.ib,2)+' A</strong></div><div class="metric"><span>Caída con '+fmt(row.section,1)+' mm²</span><strong>'+fmt(row.drop.drop,2)+' V · '+fmt(row.drop.pct,2)+' %</strong></div><div class="metric"><span>Intensidad admisible I𝓏</span><strong>'+fmt(row.iz,2)+' A</strong></div><div class="metric"><span>Icc mín. al final</span><strong>'+fmt(row.sc.minEnd/1000,2)+' kA</strong></div><div class="metric"><span>Designación elegida</span><strong>'+esc(m.designation)+'</strong></div>';
  renderCriteria(m,row,chosenIn,ev);renderRows(m,chosenIn,chosenSection);renderSteps(m,row,chosenIn,ev);
 }
 function renderRows(m,inom,selectedSection){
- $("sectionRows").innerHTML=m.data.map(r=>{if(!r.available)return'<tr class="rejected"><td>'+fmt(r.section,1)+' mm²</td><td>—</td><td>—</td><td>—</td><td>—</td><td>No contemplada</td></tr>';const ev=evaluateChoice(m,r,inom),cls=r.section===selectedSection?'selected':ev.allOk?'':'rejected';let result=ev.allOk?'<span class="tag ok">'+(m.abbreviatedCalc?'Válida para fase-neutro':'Válida')+'</span>':'<span class="tag bad">'+esc(ev.reasons[0]||"Descartada")+'</span>';if(ev.allOk&&m.ptype==="fuse")result='<span class="tag info">Verificar curva</span>';return'<tr class="'+cls+'"><td>'+fmt(r.section,1)+' mm²</td><td>'+fmt(r.iz,1)+'</td><td>'+fmt(r.drop.drop,2)+' V · '+fmt(r.drop.pct,2)+' %</td><td>'+fmt(inom,0)+' A</td><td>'+fmt(r.sc.minEnd/1000,2)+' kA</td><td>'+result+'</td></tr>'}).join("");
+ $("sectionRows").innerHTML=m.data.map(r=>{if(!r.available)return'<tr class="rejected"><td>'+fmt(r.section,1)+' mm²</td><td>—</td><td>—</td><td>—</td><td>—</td><td>No contemplada</td></tr>';const ev=evaluateChoice(m,r,inom),cls=r.section===selectedSection?'selected':ev.allOk?'':'rejected';let result=ev.allOk?'<span class="tag ok">'+(m.abbreviatedCalc?'Válida para fase-neutro':'Válida')+'</span>':'<span class="tag bad">'+esc(ev.reasons[0]||"Descartada")+'</span>';if(!m.active.some(Boolean))result='<span class="tag off">Sin criterios activos</span>';else if(ev.allOk&&m.active.some(on=>!on))result='<span class="tag warn">Provisional</span>';if(ev.allOk&&m.active[3]&&m.ptype==="fuse")result='<span class="tag info">Verificar curva</span>';return'<tr class="'+cls+'"><td>'+fmt(r.section,1)+' mm²</td><td>'+fmt(r.iz,1)+'</td><td>'+fmt(r.drop.drop,2)+' V · '+fmt(r.drop.pct,2)+' %</td><td>'+fmt(inom,0)+' A</td><td>'+fmt(r.sc.minEnd/1000,2)+' kA</td><td>'+result+'</td></tr>'}).join("");
 }
 function renderSteps(m,s,inom,ev){
  const sqrt=m.system==="mono"?"":"√3 · ";
@@ -449,7 +458,7 @@ function renderSteps(m,s,inom,ev){
 const savedFieldIds=[...ids,"dropMode","cableDesignation"];
 $("saveSectionJson").addEventListener("click",()=>{
  const fields=Object.fromEntries(savedFieldIds.map(id=>[id,$(id).value]));
- const data={tipo:"calculo-secciones",version:1,campos:fields,seleccion:{seccion:manualSection,calibre:manualIn}};
+ const data={tipo:"calculo-secciones",version:1,campos:fields,criterios:activeCriteria(),seleccion:{seccion:manualSection,calibre:manualIn}};
  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
  const link=document.createElement("a");link.href=url;link.download="calculo_secciones.json";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
@@ -460,6 +469,7 @@ $("sectionJsonFile").addEventListener("change",async event=>{
   const data=JSON.parse(await file.text());
   if(data.tipo!=="calculo-secciones"||data.version!==1||!data.campos||typeof data.campos!=="object"||Array.isArray(data.campos))throw new Error("Archivo de cálculo de secciones no válido");
   if(savedFieldIds.some(id=>typeof data.campos[id]!=="string"))throw new Error("Faltan datos de la instalación");
+  if(data.criterios!==undefined&&(!Array.isArray(data.criterios)||data.criterios.length!==4||!data.criterios.every(v=>typeof v==="boolean")))throw new Error("Los criterios guardados no son válidos");
   const selection=data.seleccion;
   if(!selection||![selection.seccion,selection.calibre].every(value=>value===null||(typeof value==="number"&&Number.isFinite(value))))throw new Error("La selección guardada no es válida");
   for(const id of savedFieldIds.filter(id=>id!=="cableDesignation")){
@@ -468,6 +478,7 @@ $("sectionJsonFile").addEventListener("change",async event=>{
   }
   for(const id of savedFieldIds.filter(id=>id!=="cableDesignation"))$(id).value=data.campos[id];
   lastDropMode=$("dropMode").value;
+  criterionIds.forEach((id,i)=>{$(id).checked=data.criterios?.[i]??true});
   manualSection=selection.seccion;manualIn=selection.calibre;
   updateDesignationOptions();
   if([...$("cableDesignation").options].some(option=>option.value===data.campos.cableDesignation))$("cableDesignation").value=data.campos.cableDesignation;
@@ -477,6 +488,7 @@ $("sectionJsonFile").addEventListener("change",async event=>{
 });
 
 function resetChoice(){manualSection=null;manualIn=null}
+criterionIds.forEach(id=>$(id).addEventListener("change",()=>{resetChoice();render()}));
 ids.forEach(id=>$(id).addEventListener("input",()=>{resetChoice();render()}));
 $("cableDesignation").addEventListener("change",()=>{const selected=[...designationOptions,...alDesignationOptions].find(item=>item.value===$("cableDesignation").value);if(selected)$("insulation").value=selected.insulation;resetChoice();render()});
 $("dropMode").addEventListener("change",()=>{const u=$("system").value==="mono"?230:400,current=val("dropLimit"),next=$("dropMode").value;if(lastDropMode!==next){$("dropLimit").value=next==="volts"?(current*u/100).toFixed(2):(current/u*100).toFixed(2);lastDropMode=next;}resetChoice();render()});
@@ -506,13 +518,14 @@ function crearInforme(){
   {title:'Coordinación de protección',status:ev.protectionOk?'Cumple':'No cumple',detail:'Iᵦ / Iₙ / I𝓏 = '+fmt(m.ib,2)+' / '+fmt(rating,0)+' / '+fmt(row.iz,2)+' A · I₂ = '+fmt(ev.i2,2)+' A · Límite 1,45 I𝓏 = '+fmt(1.45*row.iz,2)+' A'},
   {title:'Cortocircuito',status:m.ptype==='fuse'&&ev.shortOk?'Verificar curva':ev.shortOk?(m.abbreviatedCalc?'Cumple para fase-neutro':'Cumple'):'No cumple',detail:'Icc en origen = '+fmt(m.maxOrigin,2)+' kA · Poder de corte = '+fmt(m.minBreaking,2)+' kA · Icc mín. final = '+fmt(row.sc.minEnd/1000,2)+' kA · Icc admisible del cable = '+fmt(row.sc.thermalLimit/1000,2)+' kA'}
  ];
+ checks.forEach((check,i)=>{if(!m.active[i])check.status='Desactivado · '+check.status+' (informativo)'});
  if(m.impedanceCalc) checks[3].detail+=' · F–N: '+fmt(m.impedanceCalc.fn/1000,2)+' kA · F–F: '+fmt(m.impedanceCalc.ff/1000,2)+' kA · 3F: '+fmt(m.impedanceCalc.three/1000,2)+' kA';
  if(m.ptype==='breaker') checks[3].detail+=' · Disparo instantáneo de referencia: '+fmt(ev.magFactor*rating,0)+' A';
  const notes=['Resultado didáctico sujeto a las hipótesis del simulador. Revisar las condiciones reales de la instalación y la protección.'];
  if(m.abbreviatedCalc&&m.system==='tri')notes.push('El método abreviado considera el defecto fase–neutro; no calcula aquí el defecto trifásico.');
  if(m.impedanceCalc)notes.push('El método de impedancias utiliza los equivalentes introducidos y no sustituye un cálculo completo por componentes simétricas.');
  if(m.ptype==='fuse')notes.push('La actuación del fusible debe comprobarse con su curva tiempo-corriente.');
- return {fecha:new Date().toLocaleString('es-ES'),datos,checks,verdict:informeTexto($('verdict')),section:$('selectedSection').selectedOptions[0].text,protection:$('selectedIn').selectedOptions[0].text,notes};
+ return {fecha:new Date().toLocaleString('es-ES'),datos,checks,verdict:[informeTexto($('verdict')),...pendingMessages(m.active)].join(' · '),section:$('selectedSection').selectedOptions[0].text,protection:$('selectedIn').selectedOptions[0].text,notes};
 }
 function exportarPDF(){
  const report=crearInforme();if(!report)return;
@@ -523,7 +536,7 @@ function exportarPDF(){
  box.append(make('h2','Datos de partida'));
  const grid=make('div','','report-grid');report.datos.forEach(([k,v])=>{const item=make('div','','report-item');item.append(make('span',k),make('strong',v));grid.append(item)});box.append(grid);
  box.append(make('h2','Comprobaciones'));
- report.checks.forEach(check=>{const card=make('div','','report-check'),top=make('div','','report-check-head');top.append(make('strong',check.title),make('b',check.status,check.status.startsWith('No')?'bad':check.status.startsWith('Verificar')?'warn':'ok'));card.append(top,make('p',check.detail));box.append(card)});
+ report.checks.forEach(check=>{const card=make('div','','report-check'),top=make('div','','report-check-head');top.append(make('strong',check.title),make('b',check.status,check.status.startsWith('Desactivado')?'off':check.status.startsWith('No')?'bad':check.status.startsWith('Verificar')?'warn':'ok'));card.append(top,make('p',check.detail));box.append(card)});
  box.append(make('h2','Observaciones'));report.notes.forEach(n=>box.append(make('p',n,'report-note')));window.print();
 }
 const xmlSafe=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
