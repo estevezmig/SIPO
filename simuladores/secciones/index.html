@@ -90,10 +90,11 @@ details{border-top:1px solid var(--line);padding:11px 0 0;margin-top:11px}detail
     <div class="field"><label for="reactance">x (Ω/km)</label><input id="reactance" type="number" min="0" step="0.001" value="0"><small>Por defecto se desprecia la reactancia.</small></div>
   </div>
   <div class="two">
-    <div class="field"><label for="tempFactor">Factor temperatura</label><input id="tempFactor" type="number" min="0.1" max="1.5" step="0.01" value="1"></div>
-    <div class="field"><label for="groupFactor">Factor agrupamiento</label><input id="groupFactor" type="number" min="0.1" max="1" step="0.01" value="1"></div>
+    <div class="field"><label for="tempFactor">Factor por temperatura</label><input id="tempFactor" type="number" min="0.1" max="1.5" step="0.01" value="1"><a class="method-link" href="https://www.prysmiangroupcatalogue.com/prysmian/libro-blanco-instalacion-baja-tension/56/" target="_blank" rel="noopener">B.52.14 bis · Aire (40 °C) ↗</a><br><a class="method-link" href="https://www.prysmiangroupcatalogue.com/prysmian/libro-blanco-instalacion-baja-tension/56/" target="_blank" rel="noopener">B.52.15 bis · Terreno (25 °C) ↗</a></div>
+    <div class="field"><label for="groupFactor">Factor por agrupamiento</label><input id="groupFactor" type="number" min="0.1" max="1" step="0.01" value="1"><a class="method-link" href="https://www.prysmiangroupcatalogue.com/prysmian/libro-blanco-instalacion-baja-tension/57/" target="_blank" rel="noopener">C.52.3 · Agrupamiento al aire ↗</a><br><a class="method-link" href="https://www.prysmiangroupcatalogue.com/prysmian/libro-blanco-instalacion-baja-tension/57/" target="_blank" rel="noopener">B.52.18 · D2 ↗</a><br><a class="method-link" href="https://www.prysmiangroupcatalogue.com/prysmian/libro-blanco-instalacion-baja-tension/58/" target="_blank" rel="noopener">B.52.19 · D1 ↗</a></div>
   </div>
 
+  <div class="field"><label for="soilFactor">Factor por resistividad térmica del terreno</label><input id="soilFactor" type="number" min="0.1" max="2" step="0.01" value="1" disabled><small id="soilFactorNote">Solo se aplica a los métodos D1 y D2.</small><a class="method-link" href="https://www.prysmiangroupcatalogue.com/prysmian/libro-blanco-instalacion-baja-tension/56/" target="_blank" rel="noopener">B.52.16 · Resistividad del terreno ↗</a><small>Tablas de consulta: Libro Blanco de la Instalación, Prysmian (referencias UNE-HD 60364-5-52; temperatura adaptada a 40 °C / 25 °C).</small><small><a class="method-link" href="https://tienda.aenor.com/es/p/norma-une-hd-60364-5-52-2022-n0070481" target="_blank" rel="noopener">Ficha de la norma UNE-HD 60364-5-52:2022 ↗</a></small></div>
   <p class="eyebrow">3 · Protección</p>
   <div class="field"><label for="protection">Dispositivo</label><select id="protection"><option value="breaker">Magnetotérmico modular</option><option value="fuse">Fusible gG</option></select></div>
   <div class="two">
@@ -234,7 +235,7 @@ const breakerRatings=[2,4,6,10,13,16,20,25,32,40,50,63,80,100,125];
 const fuseRatings=[2,4,6,10,16,20,25,32,35,40,50,63,80,100,125,160,200,250,315,400,500,630];
 const breakingCaps=[3,4.5,6,10,15,25,36,50];
 const conductorMaterials={Cu:{name:"Cobre",rho20:.018,alpha:.00393,gamma20:55.56},Al:{name:"Aluminio",rho20:.0283,alpha:.00403,gamma20:35.34}};
-const ids=["impVoltage","impInputMode","impZF","impZN","impAngleF","impAngleN","impUpRF","impUpXF","impUpRN","impUpXN","impMaterial1","impLength1","impSF1","impSN1","impXF1","impXN1","impMaterial2","impLength2","impSF2","impSN2","impXF2","impXN2","impMaterial3","impLength3","impSF3","impSN3","impXF3","impXN3","transformerVoltageFactor","conductorMaterial","system","loadMode","power","current","cosPhi","length","dropLimit","method","insulation","reactance","tempFactor","groupFactor","protection","curve","role","clearingTime","iccMode","iccMaxOrigin","iccMinOrigin","abrResistanceMode","abrResistance","abrMaterial1","abrLength1","abrSection1","abrMaterial2","abrLength2","abrSection2","abrMaterial3","abrLength3","abrSection3","transformerPower","transformerVoltage","transformerUk","transformerPk","supplyLength","supplySection","supplyMaterial","supplyParallels","supplyReactance"];
+const ids=["impVoltage","impInputMode","impZF","impZN","impAngleF","impAngleN","impUpRF","impUpXF","impUpRN","impUpXN","impMaterial1","impLength1","impSF1","impSN1","impXF1","impXN1","impMaterial2","impLength2","impSF2","impSN2","impXF2","impXN2","impMaterial3","impLength3","impSF3","impSN3","impXF3","impXN3","transformerVoltageFactor","conductorMaterial","system","loadMode","power","current","cosPhi","length","dropLimit","method","insulation","reactance","tempFactor","groupFactor","soilFactor","protection","curve","role","clearingTime","iccMode","iccMaxOrigin","iccMinOrigin","abrResistanceMode","abrResistance","abrMaterial1","abrLength1","abrSection1","abrMaterial2","abrLength2","abrSection2","abrMaterial3","abrLength3","abrSection3","transformerPower","transformerVoltage","transformerUk","transformerPk","supplyLength","supplySection","supplyMaterial","supplyParallels","supplyReactance"];
 const fmt=(n,d=2)=>Number.isFinite(n)?new Intl.NumberFormat("es-ES",{maximumFractionDigits:d}).format(Math.abs(n)<1e-10?0:n):"—";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const val=id=>Number($(id).value);
@@ -242,6 +243,7 @@ let manualSection=null,manualIn=null,lastDropMode="percent";
 
 function fuseI2(inom){return inom>=16?1.6*inom:inom>4?1.9*inom:2.1*inom}
 function isBuried(method){return method==="D1"||method==="D2"}
+function correctionFactors(method,temp,group,soil){const soilFactor=isBuried(method)?soil:1;return{tempFactor:temp,groupFactor:group,soilFactor,correction:temp*group*soilFactor}}
 function updateDesignationOptions(){
  const select=$("cableDesignation"),buried=isBuried($("method").value),available=$("conductorMaterial").value==="Al"?alDesignationOptions:designationOptions,options=buried?available.filter(item=>item.buried):available,current=select.value,requestedInsulation=$("insulation").value;
  const chosen=options.find(item=>item.value===current&&item.insulation===requestedInsulation)||options.find(item=>item.insulation===requestedInsulation)||options[0];
@@ -340,15 +342,15 @@ function model(){
  const ib=mode==="power"?(val("power")*1000)/(system==="mono"?u*cosPhi:Math.sqrt(3)*u*cosPhi):val("current");
  const power=mode==="power"?val("power"):(system==="mono"?u*ib*cosPhi:Math.sqrt(3)*u*ib*cosPhi)/1000;
  const dropMode=$("dropMode").value,limitInput=val("dropLimit"),limitV=dropMode==="volts"?limitInput:u*limitInput/100,limitPct=limitV/u*100;
- const length=val("length"),method=$("method").value,insulation=$("insulation").value,designation=$("cableDesignation").value,x=val("reactance"),correction=val("tempFactor")*val("groupFactor"),ptype=$("protection").value,curve=$("curve").value;
+ const length=val("length"),method=$("method").value,insulation=$("insulation").value,designation=$("cableDesignation").value,x=val("reactance"),factors=correctionFactors(method,val("tempFactor"),val("groupFactor"),val("soilFactor")),correction=factors.correction,ptype=$("protection").value,curve=$("curve").value;
  const iccMode=$("iccMode").value,sourceCalc=iccMode==="transformer"?transformerOriginIcc(system):null,abbreviatedCalc=iccMode==="abbreviated"?abbreviatedOriginIcc(system):null,impedanceCalc=iccMode==="impedance"?impedanceOriginIcc():null,maxOrigin=iccMode==="impedance"?impedanceCalc.maxA/1000:iccMode==="transformer"?sourceCalc.maxA/1000:iccMode==="abbreviated"?abbreviatedCalc.maxA/1000:val("iccMaxOrigin"),minOrigin=val("iccMinOrigin"),time=val("clearingTime"),role=$("role").value;
  const data=sections.map(section=>{
   const iz=ampacity(section,method,insulation,system,correction);if(iz==null)return{section,available:false};
   const drop=lineDrop(section,ib,system,u,length,cosPhi,x,iz,insulation,method),sc=shortCircuit(section,system,u,length,insulation,maxOrigin,minOrigin,time);
-  return{section,available:true,iz,drop,sc,dropOk:drop.drop<=limitV+1e-9,ampOk:ib<=iz+1e-9};
+  return{section,available:true,iz,baseIz:ampacity(section,method,insulation,system,1),drop,sc,dropOk:drop.drop<=limitV+1e-9,ampOk:ib<=iz+1e-9};
  });
  const minBreaking=Math.max(role==="iga"?4.5:0,breakingCaps.find(v=>v>=maxOrigin)??Infinity),breakingOk=Number.isFinite(minBreaking),ratings=ptype==="breaker"?breakerRatings:fuseRatings;
- const m={system,u,cosPhi,mode,ib,power,dropMode,limitInput,limitV,limitPct,length,method,insulation,designation,x,correction,ptype,curve,iccMode,sourceCalc,abbreviatedCalc,impedanceCalc,maxOrigin,minOrigin,time,role,data,minBreaking,breakingOk,ratings,active:activeCriteria(),auto:null};
+ const m={system,u,cosPhi,mode,ib,power,dropMode,limitInput,limitV,limitPct,length,method,insulation,designation,x,correction,...factors,ptype,curve,iccMode,sourceCalc,abbreviatedCalc,impedanceCalc,maxOrigin,minOrigin,time,role,data,minBreaking,breakingOk,ratings,active:activeCriteria(),auto:null};
  const orderedRatings=m.active[2]?ratings:[...ratings.filter(n=>n>=ib),...ratings.filter(n=>n<ib)];
  outer:for(const row of data){if(!row.available)continue;for(const inom of orderedRatings){const ev=evaluateChoice(m,row,inom);if(ev.allOk){m.auto={row,inom,ev};break outer;}}}
  return m;
@@ -360,6 +362,7 @@ function minimums(m,inom){
  return{drop,amp,protection,short};
 }
 function criterionRow(number,title,cls,status,formula,minText,selected){if(!$(criterionIds[number-1]).checked){cls="off";status="Desactivado · "+status+" (informativo)";}return'<div class="criterion '+cls+'"><div class="criterion-title"><span class="criterion-number">'+number+'</span>'+esc(title)+'</div><div class="criterion-formula">'+formula+'<span class="criterion-min">'+minText+'</span></div><div class="criterion-selected"><span>Sección elegida</span><strong>'+fmt(selected,1)+' mm²</strong><span class="status '+cls+'">'+esc(status)+'</span></div></div>'}
+function correctionExplanation(m,row){return "I𝓏 = I𝓏 tabla · fT · fA · fR = "+fmt(row.baseIz,2)+" · "+fmt(m.tempFactor,3)+" · "+fmt(m.groupFactor,3)+" · "+fmt(m.soilFactor,3)+" = "+fmt(row.iz,2)+" A"+(isBuried(m.method)?"":" (fR = 1; no enterrado)");}
 function renderCriteria(m,row,inom,ev){
  const mins=minimums(m,inom),minText=r=>r?'Sección mínima requerida: <strong>'+fmt(r.section,1)+' mm²</strong>':'No existe una sección válida en la tabla.',limit=fmt(m.limitV,2)+' V ('+fmt(m.limitPct,2)+' %)';
  const gamma=row.drop.gamma,powerFactor=m.system==="mono"?2:1,theoreticalDropSection=powerFactor*m.power*1000*m.length/(gamma*m.u*m.limitV);
@@ -372,7 +375,7 @@ function renderCriteria(m,row,inom,ev){
  const ibValues=m.mode==="power"?'Iᵦ = '+fmt(m.power*1000,0)+' W / '+(m.system==="mono"?'('+fmt(m.u,0)+' V · '+fmt(m.cosPhi,2)+')':'(√3 · '+fmt(m.u,0)+' V · '+fmt(m.cosPhi,2)+')')+' = '+fmt(m.ib,2)+' A':'P calculada = '+fmt(m.power,2)+' kW · Iᵦ introducida = '+fmt(m.ib,2)+' A';
  const izLink=($("conductorMaterial").value==="Al"||isBuried(m.method))?'<a href="https://www.miguelez.com/descargas/categoria14/intensidades-maximas-admisibles-es.pdf" target="_blank" rel="noopener">Consultar tabla I𝓏 del fabricante (Cu/Al) ↗</a>':'<a href="https://industria.gob.es/Calidad-Industrial/seguridadindustrial/instalacionesindustriales/baja-tension/Documents/bt/guia_bt_19_feb09R2.pdf#page=9" target="_blank" rel="noopener">Consultar tabla I𝓏 A1–F (Guía-BT-19) ↗</a>';
  const minAmpText=mins.amp?'Sección mínima requerida: <strong>'+fmt(mins.amp.section,1)+' mm²</strong> (I𝓏 = <strong>'+fmt(mins.amp.iz,2)+' A</strong>)':'No existe una sección válida en la tabla.';
- html+=criterionRow(2,"Intensidad máxima admisible",ev.ampOk?"ok":"bad",ev.ampOk?"Cumple":"No cumple",powerRelation+'<br>'+ibValues+'<br>Iᵦ = '+fmt(m.ib,2)+' A ≤ I𝓏 = '+fmt(row.iz,2)+' A<br>'+izLink,minAmpText,row.section);
+ html+=criterionRow(2,"Intensidad máxima admisible",ev.ampOk?"ok":"bad",ev.ampOk?"Cumple":"No cumple",powerRelation+'<br>'+ibValues+'<br>'+correctionExplanation(m,row)+'<br>Iᵦ = '+fmt(m.ib,2)+' A ≤ I𝓏 = '+fmt(row.iz,2)+' A<br>'+izLink,minAmpText,row.section);
  const pMin=m.ib>inom+1e-9?'No es posible: el calibre elegido Iₙ es menor que Iᵦ.':minText(mins.protection);
  const protectionFormula=m.ptype==="breaker"
   ?'Iᵦ ≤ Iₙ ≤ I𝓏 &nbsp;·&nbsp; '+fmt(m.ib,2)+' ≤ '+fmt(inom,0)+' ≤ '+fmt(row.iz,2)+' A<br>I₂ = 1,45 · Iₙ = 1,45 · '+fmt(inom,0)+' = '+fmt(ev.i2,2)+' A ≤ 1,45 · I𝓏 = '+fmt(1.45*row.iz,2)+' A'
@@ -389,6 +392,7 @@ function renderCriteria(m,row,inom,ev){
  html+=criterionRow(4,"Cortocircuito",shortCls,shortStatus,shortFormula,minText(mins.short),row.section);$("criteria").innerHTML=html;
 }
 function render(){
+ const buried=isBuried($("method").value);$("soilFactor").disabled=!buried;$("soilFactorNote").textContent=buried?"D1/D2: coeficiente de la tabla B.52.16 (adimensional). Para 2,5 K·m/W, fR = 1.":"No aplicable al método elegido: fR = 1.";
  const pending=pendingMessages(activeCriteria());$("pendingCriteria").hidden=!pending.length;$("pendingCriteria").innerHTML=pending.map(message=>"<div>"+esc(message)+"</div>").join("");
  updateDesignationOptions();
  const isTri=$("system").value==="tri";
@@ -411,6 +415,8 @@ function render(){
  const invalidInput=activePanel&&[...activePanel.querySelectorAll('input')].some(input=>input.value.trim()===""||!input.checkValidity()||!Number.isFinite(Number(input.value)));
  const invalidSource=$("iccMode").value==="transformer"?transformerOriginIcc($("system").value).pkInvalid:false;
  if(invalidInput||invalidSource){$("verdict").className="verdict bad";$("verdict").textContent="Revise la alimentación: valores no válidos, impedancia nula o pérdidas Pₖ incompatibles con uₖ.";["criteria","summary","sectionRows","steps","selectedSection","selectedIn","transformerIccResult"].forEach(id=>$(id).innerHTML="");return;}
+ const invalidFactors=["tempFactor","groupFactor",...(buried?["soilFactor"]:[])].some(id=>$(id).value.trim()===""||!$(id).checkValidity()||!Number.isFinite(val(id)));
+ if(invalidFactors){$("verdict").className="verdict bad";$("verdict").textContent="Introduzca factores de corrección válidos y positivos.";["criteria","summary","sectionRows","steps","selectedSection","selectedIn"].forEach(id=>$(id).innerHTML="");return;}
  const m=model(),available=m.data.filter(r=>r.available),auto=m.auto;
  const chosenSection=available.some(r=>r.section===manualSection)?manualSection:(auto?.row.section??available[0]?.section),chosenIn=m.ratings.includes(manualIn)?manualIn:(auto?.inom??m.ratings.find(n=>n>=m.ib)??m.ratings.at(-1));
  const row=m.data.find(r=>r.available&&r.section===chosenSection);if(!row)return;
@@ -442,7 +448,7 @@ function renderSteps(m,s,inom,ev){
  html+=m.mode==="power"?'<div class="eq">'+powerFormula+' = '+fmt(m.power*1000,0)+' / ('+sqrt+fmt(m.u,0)+' · '+fmt(m.cosPhi,2)+') = <strong>'+fmt(m.ib,2)+' A</strong></div>':'<p>Se utiliza directamente la intensidad de diseño introducida: <strong>'+fmt(m.ib,2)+' A</strong>.</p>';
  const gamma=s.drop.gamma,simpleS=(m.system==="mono"?2:1)*m.power*1000*m.length/(gamma*m.u*m.limitV),simpleFormula=m.system==="mono"?'S = 2 · P · L / (γ · U · ΔUₘₐₓ)':'S = P · L / (γ · U · ΔUₘₐₓ)';
  html+='<h3>1. Caída de tensión</h3><p>Se adopta el valor más desfavorable: γ = '+fmt(gamma,0)+' m/(Ω·mm²) a '+fmt(s.drop.temp,0)+' °C.</p><div class="eq">'+simpleFormula+' = <strong>'+fmt(simpleS,2)+' mm²</strong></div>'+(m.x>0?'<p>Como x = '+fmt(m.x,3)+' Ω/km, el cálculo final incorpora también la componente reactiva.</p>':'')+'<div class="eq">ΔU calculada = <strong>'+fmt(s.drop.drop,3)+' V</strong> = '+fmt(s.drop.pct,3)+' %</div><p>Límite introducido: <strong>'+fmt(m.limitV,2)+' V ('+fmt(m.limitPct,2)+' %)</strong>.</p>';
- html+='<h3>2. Intensidad máxima admisible</h3><p>Para '+esc(m.method)+', '+esc(m.insulation)+', cable '+esc(m.designation)+', '+(m.system==="mono"?'2':'3')+' conductores cargados y '+fmt(s.section,1)+' mm², la tabla corregida da I𝓏 = <strong>'+fmt(s.iz,2)+' A</strong>.</p><div class="eq">T estimada ≈ '+fmt(s.drop.t0,0)+' + (Tmax − '+fmt(s.drop.t0,0)+') · (Iᵦ/I𝓏)² = '+fmt(s.drop.estimatedTemp,1)+' °C</div>';
+ html+='<h3>2. Intensidad máxima admisible</h3><p>Para '+esc(m.method)+', '+esc(m.insulation)+', cable '+esc(m.designation)+', '+(m.system==="mono"?'2':'3')+' conductores cargados y '+fmt(s.section,1)+' mm², la tabla corregida da I𝓏 = <strong>'+fmt(s.iz,2)+' A</strong>.</p><div class="eq">'+correctionExplanation(m,s)+'</div><div class="eq">T estimada ≈ '+fmt(s.drop.t0,0)+' + (Tmax − '+fmt(s.drop.t0,0)+') · (Iᵦ/I𝓏)² = '+fmt(s.drop.estimatedTemp,1)+' °C</div>';
  const stepProtectionFormula=m.ptype==="breaker"
   ?'Iᵦ ≤ Iₙ ≤ I𝓏: '+fmt(m.ib,2)+' ≤ '+fmt(inom,0)+' ≤ '+fmt(s.iz,2)+' A<br>I₂ = 1,45 · Iₙ = '+fmt(ev.i2,2)+' A ≤ 1,45 · I𝓏 = '+fmt(1.45*s.iz,2)+' A'
   :'Iᵦ ≤ Iₙ ≤ I𝓏: '+fmt(m.ib,2)+' ≤ '+fmt(inom,0)+' ≤ '+fmt(s.iz,2)+' A<br>I<sub>f</sub> = '+fmt(ev.i2/inom,1)+' · Iₙ = '+fmt(ev.i2,2)+' A ≤ 1,45 · I𝓏 = '+fmt(1.45*s.iz,2)+' A';
@@ -468,6 +474,7 @@ $("sectionJsonFile").addEventListener("change",async event=>{
  try{
   const data=JSON.parse(await file.text());
   if(data.tipo!=="calculo-secciones"||data.version!==1||!data.campos||typeof data.campos!=="object"||Array.isArray(data.campos))throw new Error("Archivo de cálculo de secciones no válido");
+  if(data.campos.soilFactor===undefined)data.campos.soilFactor="1";
   if(savedFieldIds.some(id=>typeof data.campos[id]!=="string"))throw new Error("Faltan datos de la instalación");
   if(data.criterios!==undefined&&(!Array.isArray(data.criterios)||data.criterios.length!==4||!data.criterios.every(v=>typeof v==="boolean")))throw new Error("Los criterios guardados no son válidos");
   const selection=data.seleccion;
@@ -514,7 +521,7 @@ function crearInforme(){
  });
  const checks=[
   {title:'Caída de tensión',status:ev.dropOk?'Cumple':'No cumple',detail:'ΔU = '+fmt(row.drop.drop,2)+' V ('+fmt(row.drop.pct,2)+' %) · Límite: '+fmt(m.limitV,2)+' V ('+fmt(m.limitPct,2)+' %)'},
-  {title:'Intensidad admisible',status:ev.ampOk?'Cumple':'No cumple',detail:'Iᵦ = '+fmt(m.ib,2)+' A · I𝓏 = '+fmt(row.iz,2)+' A'},
+  {title:'Intensidad admisible',status:ev.ampOk?'Cumple':'No cumple',detail:'Iᵦ = '+fmt(m.ib,2)+' A · '+correctionExplanation(m,row)},
   {title:'Coordinación de protección',status:ev.protectionOk?'Cumple':'No cumple',detail:'Iᵦ / Iₙ / I𝓏 = '+fmt(m.ib,2)+' / '+fmt(rating,0)+' / '+fmt(row.iz,2)+' A · I₂ = '+fmt(ev.i2,2)+' A · Límite 1,45 I𝓏 = '+fmt(1.45*row.iz,2)+' A'},
   {title:'Cortocircuito',status:m.ptype==='fuse'&&ev.shortOk?'Verificar curva':ev.shortOk?(m.abbreviatedCalc?'Cumple para fase-neutro':'Cumple'):'No cumple',detail:'Icc en origen = '+fmt(m.maxOrigin,2)+' kA · Poder de corte = '+fmt(m.minBreaking,2)+' kA · Icc mín. final = '+fmt(row.sc.minEnd/1000,2)+' kA · Icc admisible del cable = '+fmt(row.sc.thermalLimit/1000,2)+' kA'}
  ];
