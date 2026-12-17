@@ -18,7 +18,7 @@ header{flex-wrap:wrap}
 #sipoAccessError{min-height:1.4em;color:#9b2929!important;font-weight:600}
 html.sipo-locked{overflow:hidden}
 @media(max-width:700px){header{align-items:start}header>div{order:2;width:100%}header>.sipo-return{order:1}header>small{order:3}}
-.load-plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:15px}.load-curve{margin:0}.load-curve figcaption{font-weight:650;font-size:.92rem}.load-curve svg{display:block}.test-links{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.7rem}.test-links button{font:inherit;font-size:.82rem}input[type=range]{padding:4px 0;accent-color:#216e7c}.panel{min-width:0}</style></head><body><div id="sipoAccessLayer" role="dialog" aria-modal="true" aria-labelledby="sipoAccessTitle"><form id="sipoUnlock" autocomplete="off"><h2 id="sipoAccessTitle">SIPO · Transformadores</h2><p>Introduce la contraseña para acceder al simulador.</p><label for="sipoPassword">Contraseña</label><input id="sipoPassword" name="clave" type="password" autocomplete="off" required><button type="submit">Acceder</button><p id="sipoAccessError" role="alert" aria-live="polite"></p></form></div><script>(function(){document.documentElement.classList.add('sipo-locked');const f=document.getElementById('sipoUnlock'),p=document.getElementById('sipoPassword'),d=document.getElementById('sipoAccessLayer'),err=document.getElementById('sipoAccessError');f.addEventListener('submit',function(e){e.preventDefault();if(p.value==='SIPO_2026'){document.documentElement.classList.remove('sipo-locked');d.hidden=true;p.value='';window.dispatchEvent(new Event('resize'));}else{err.textContent='Contraseña incorrecta.';p.value='';p.focus();}});p.focus();})();</script><header><a class="sipo-return" href="https://estevezmig.github.io/SIPO/">← Volver a SIPO</a><div><h1>SIPO · Transformadores</h1><small>Monofásicos y trifásicos · Sistemas de potencia</small></div><small>Sin conexión a Internet</small></header><main><nav role="tablist" aria-label="Módulos"><button class="tab active" data-tab="ideal">1 · Ideal</button><button class="tab" data-tab="real">2 · Real</button><button class="tab" data-tab="equiv">3 · Circuito equivalente</button><button class="tab" data-tab="vacio">4 · Ensayo en vacío</button><button class="tab" data-tab="corto">5 · Ensayo de cortocircuito</button><button class="tab" data-tab="flujo">6 · Flujo magnético</button><button class="tab" data-tab="carga">7 · Transformador en carga</button><button class="tab" data-tab="trifasico">8 · Transformadores trifásicos</button><button class="tab" data-tab="ejercicio">9 · Ejercicios</button></nav><div class="layout"><section class="panel"><h2>Parámetros</h2><div id="fields"></div><p class="status" id="fieldstatus"></p><div class="actions"><button class="action secondary" id="reset">Restablecer ejemplo</button></div><div class="note" id="context"></div></section><section><div class="panel"><h2 id="sectionTitle">Transformador ideal</h2><div id="metrics" class="cards"></div><div class="visual" id="diagram"></div><div class="note" id="explanation"></div></div><div class="panel" id="graphPanel"><h3 id="graphTitle">Ondas de tensión</h3><canvas id="chart" width="900" height="300" aria-label="Gráfica de señales"></canvas><div class="stack" id="legend"></div></div><div class="panel"><h3>Relaciones y criterios de cálculo</h3><div id="formulas" class="formula"></div></div></section></div><div class="footer">Miguel Estévez Ferreiro · Material didáctico SIPO · Simulador interactivo · SIPO</div></main><script>
+.load-plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:15px}.load-curve{margin:0}.load-curve figcaption{font-weight:650;font-size:.92rem}.load-curve svg{display:block}.test-links{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.7rem}.test-links button{font:inherit;font-size:.82rem}input[type=range]{padding:4px 0;accent-color:#216e7c}.panel{min-width:0}.metric.selected3{border-color:#217378;background:#e8f7f4}.windings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:10px;text-align:center;color:#234862}.windings figure{margin:0;background:#f4f8fa;border-radius:8px;padding:12px 4px;font-weight:650}.windings small{display:block;font-weight:400;margin-top:6px}.windings svg{display:block;max-width:355px;margin:auto}.clock3{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;font-size:.88rem}.clock3 svg{width:62px;flex-shrink:0}.actions{flex-wrap:wrap}select{max-width:100%}#fieldstatus:not(:empty){color:#96360b}#metrics>.note:only-child{grid-column:1/-1} .quiz-grid>div{min-width:0}</style></head><body><div id="sipoAccessLayer" role="dialog" aria-modal="true" aria-labelledby="sipoAccessTitle"><form id="sipoUnlock" autocomplete="off"><h2 id="sipoAccessTitle">SIPO · Transformadores</h2><p>Introduce la contraseña para acceder al simulador.</p><label for="sipoPassword">Contraseña</label><input id="sipoPassword" name="clave" type="password" autocomplete="off" required><button type="submit">Acceder</button><p id="sipoAccessError" role="alert" aria-live="polite"></p></form></div><script>(function(){document.documentElement.classList.add('sipo-locked');const f=document.getElementById('sipoUnlock'),p=document.getElementById('sipoPassword'),d=document.getElementById('sipoAccessLayer'),err=document.getElementById('sipoAccessError');f.addEventListener('submit',function(e){e.preventDefault();if(p.value==='SIPO_2026'){document.documentElement.classList.remove('sipo-locked');d.hidden=true;p.value='';window.dispatchEvent(new Event('resize'));}else{err.textContent='Contraseña incorrecta.';p.value='';p.focus();}});p.focus();})();</script><header><a class="sipo-return" href="https://estevezmig.github.io/SIPO/">← Volver a SIPO</a><div><h1>SIPO · Transformadores</h1><small>Monofásicos y trifásicos · Sistemas de potencia</small></div><small>Sin conexión a Internet</small></header><main><nav role="tablist" aria-label="Módulos"><button class="tab active" data-tab="ideal">1 · Ideal</button><button class="tab" data-tab="real">2 · Real</button><button class="tab" data-tab="equiv">3 · Circuito equivalente</button><button class="tab" data-tab="vacio">4 · Ensayo en vacío</button><button class="tab" data-tab="corto">5 · Ensayo de cortocircuito</button><button class="tab" data-tab="flujo">6 · Flujo magnético</button><button class="tab" data-tab="carga">7 · Transformador en carga</button><button class="tab" data-tab="trifasico">8 · Transformadores trifásicos</button><button class="tab" data-tab="ejercicio">9 · Ejercicios</button></nav><div class="layout"><section class="panel"><h2>Parámetros</h2><div id="fields"></div><p class="status" id="fieldstatus"></p><div class="actions"><button class="action secondary" id="reset">Restablecer ejemplo</button></div><div class="note" id="context"></div></section><section><div class="panel"><h2 id="sectionTitle">Transformador ideal</h2><div id="metrics" class="cards"></div><div class="visual" id="diagram"></div><div class="note" id="explanation"></div></div><div class="panel" id="graphPanel"><h3 id="graphTitle">Ondas de tensión</h3><canvas id="chart" width="900" height="300" aria-label="Gráfica de señales"></canvas><div class="stack" id="legend"></div></div><div class="panel"><h3>Relaciones y criterios de cálculo</h3><div id="formulas" class="formula"></div></div></section></div><div class="footer">Miguel Estévez Ferreiro · Material didáctico SIPO · Simulador interactivo · SIPO</div></main><script>
 'use strict';
 const $=id=>document.getElementById(id), tabs=[...document.querySelectorAll('.tab')];
 let tab='ideal';
@@ -87,7 +87,7 @@ function choiceField(key, choices, data){
   const sel=document.createElement('select');
   sel.id='f_'+key;
   for(const [value,name] of Object.entries(choices))sel.add(new Option(name,value,false,value===data[key]));
-  sel.onchange=()=>{data[key]=sel.value;reveal=false;render()};
+  sel.onchange=()=>{if(tab==='ejercicio'&&threeActive()&&excType!=='t82')excAnswers[excType]={};data[key]=sel.value;reveal=false;render()};
   return sel;
 }
 function loadFormula(d,v){
@@ -114,23 +114,162 @@ function renderLoad(d){
   $('explanation').textContent=(v.drop<0?'La caída es negativa: la tensión en carga supera la de vacío. ':'')+'El punto señala el régimen seleccionado. Se usa la aproximación de Kapp (primer orden), con sen φ negativo para carga capacitiva. Se considera P₀ constante y se desprecia el calentamiento adicional.';
   $('formulas').innerHTML=loadFormula(d,v);
 }
-function windingSketch(kind,cx,neutral){
-  const ends=[[cx,22],[cx-62,127],[cx+62,127]], middle=[cx,91];
-  const coil=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);
-    return `<g transform="translate(${a[0]} ${a[1]}) rotate(${Math.atan2(dy,dx)*180/Math.PI})"><path d="M0 0H${l/2-18}q4.5 -13 9 0t9 0q4.5 -13 9 0t9 0H${l}" stroke="#226781" fill="none" stroke-width="3"/></g>`;};
-  return ends.map((p,i)=>coil(p,kind==='Y'?middle:ends[(i+1)%3])).join('')+ends.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#24394d"/>`).join('')+(neutral?`<path d="M${cx} 91h57" stroke="#226781" stroke-width="2"/><text x="${cx+63}" y="96">n</text>`:'');
+Object.assign(connectionGroups,{Dy1:['D','Y',1],Dy11:['D','Y',11]});
+const groupNames=Object.fromEntries(Object.entries(connectionGroups).map(([k,[a,b]])=>[k,k+' · '+(a==='Y'?'Estrella':'Triángulo')+' / '+(b==='Y'?'estrella':'triángulo')]));
+Object.assign(labels,{ul2:['Tensión secundaria de línea U₂₀','V'],w1:['Espiras por fase N₁',''],w2:['Espiras por fase N₂',''],hz:['Frecuencia','Hz'],bm:['Inducción máxima','T'],dens:['Densidad de corriente','A/mm²'],uk:['Tensión relativa de CC','%'],pfb:['Factor de potencia b)',''],fpA:['Factor de potencia a)',''],ul1:['Tensión primaria de línea','V']});
+const dy='Dy1', yy='Yy0';
+const threeCases={
+ plate:['Placa y grupo horario',defaults.trifasico,'Determina las tensiones y corrientes nominales de línea y por bobina.'],
+ t82:['188.2 · Cuatro conexiones',{group:yy,ul1:380,w1:1000,w2:200},'Calcula la tensión de fase y de línea secundaria en las cuatro conexiones, manteniendo las espiras y la alimentación. Cambia el grupo para inspeccionar cada montaje.'],
+ t83:['188.3 · Corriente y potencia',{group:dy,kva:10,ul1:6000,ul2:380,percent:100,fpA:1,pfb:.8},'Halla la corriente de línea secundaria y la potencia activa para a) el primer factor de potencia y b) el segundo, a igual régimen de carga.'],
+ t84:['188.4 · Núcleo y bobinados',{group:dy,kva:1.5,ul1:380,ul2:220,hz:50,bm:1.2,dens:3},'Estima la sección del núcleo, el flujo máximo, las espiras por fase y los diámetros del cobre. Usa la regla empírica de Trasancos y redondea las espiras al entero más próximo al final.'],
+ t85:['188.5 · Flujo y f.e.m.',{group:dy,ul1:750,w1:6000,w2:240,hz:50},'Calcula el flujo máximo, la f.e.m. secundaria por fase y la tensión de línea secundaria para un flujo senoidal.'],
+ t91:['189.1 · Ensayo y regulación',{group:dy,kva:100,ul1:10000,ul2:400,ucc:430,icc:5.77,pcc:2300,percent:50,pf:.8,nature:'ind'},'Obtén la tensión porcentual de cortocircuito, la regulación con signo, la tensión secundaria en carga y la corriente y potencia de cortocircuito.'],
+ t92:['189.2 · Inductiva y capacitiva',{group:yy,kva:50,ul1:20000,ul2:400,ucc:800,icc:1.44,pcc:1300,percent:100,fpA:.75,pfb:.86},'Calcula la regulación con signo para a) carga inductiva y b) carga capacitiva.'],
+ t93:['189.3 · Cortocircuito',{group:dy,kva:25,ul1:6000,ul2:400,uk:4.5},'Calcula la intensidad de línea secundaria y la potencia aparente de cortocircuito con alimentación primaria nominal.'],
+ t94:['189.4 · Pérdidas y rendimiento',{group:yy,kva:250,ul1:20000,ul2:400,ucc:820,icc:7.22,pcc:4010,p0:675,percent:75,pf:.8},'Calcula el rendimiento en el régimen indicado y el máximo para el mismo factor de potencia. Determina la potencia aparente correspondiente al máximo.'],
+ t95:['189.5 · Carga óptima',{group:yy,kva:50,ul1:20000,ul2:230,pcc:1380,p0:250,percent:100,pf:1},'Halla el rendimiento en el régimen indicado, la potencia activa óptima con carga óhmica pura y su rendimiento máximo.']
+};
+let mode='plate';
+const models={plate:states.trifasico};
+for(const [id,[title,data,task]] of Object.entries(threeCases)){
+ if(id==='plate')continue;
+ models[id]={...data};excNames[id]='3φ · '+title;excDefaults[id]={...data};exStates[id]={...data};excAnswers[id]={};excContexts[id]=task;
+}
+function threeActive(){return tab==='trifasico'?mode:tab==='ejercicio'&&threeCases[excType]?excType:null}
+function threeControls(){
+ const box=$('fields');
+ if(tab==='trifasico'){
+  box.innerHTML='<label for="study">Caso de estudio</label><select id="study">'+Object.entries(threeCases).map(([k,[t]])=>'<option value="'+k+'">'+t+'</option>').join('')+'</select>';
+  $('study').value=mode;$('study').onchange=e=>{mode=e.target.value;inputs();render()};
+ }
+ const id=threeActive();
+ if(!id||id==='plate')return;
+ const b=document.createElement('button');b.className='action secondary';b.style.marginTop='10px';
+ b.textContent=tab==='trifasico'?'Practicar estos datos en 9 →':'Ver estos datos en 8 →';
+ b.onclick=()=>{if(tab==='trifasico'){excType=id;exStates[id]={...models[id]};excAnswers[id]={};tabs.find(t=>t.dataset.tab==='ejercicio').click()}
+ else{mode=id;models[id]={...exStates[id]};tabs.find(t=>t.dataset.tab==='trifasico').click()}};
+ box.append(b);
+}
+function coils(group,side){
+ const [a,b,h]=connectionGroups[group],star=(side?b:a)==='Y',letters=side?'abc':'ABC',neutral=side&&group.includes('n');
+ const forward=(side?h===11:h===1)||h===0;
+ const wire='#225d77',copper='#ad4d19',xs=[62,160,258];
+ let links=[],parts='';
+ const path=(d,color=wire,width=2.7)=>'<path d="'+d+'" stroke="'+color+'" stroke-width="'+width+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+ const txt=(x,y,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+t+'</text>';
+ if(star){parts+=path('M62 167H258');if(neutral)parts+=path('M62 167H24V32')+txt(24,22,'n');links=[Array.from(letters,v=>v+"′").join(' — ')+(neutral?' — n':'')]}
+ else for(let i=0;i<3;i++){
+  const j=(i+(forward?1:2))%3;
+  parts+=path('M'+xs[i]+' 58'+(Math.abs(i-j)===2?'H'+(i?297:23)+'V202H'+xs[j]+'V167':'L'+xs[j]+' 167'));
+  links.push(letters[i]+'–'+letters[j]+'′');
+ }
+ xs.forEach((x,i)=>{
+  parts+=txt(x,22,'L'+(i+1))+path('M'+x+' 32V78M'+x+' 148V167')+path('M'+x+' 78'+'c-19 0 -19 14 0 14'.repeat(5),copper,3.4);
+  for(const y of [58,167])parts+='<circle cx="'+x+'" cy="'+y+'" r="4.6" fill="#172f44"/>';
+  parts+=txt(x+15,49,letters[i])+txt(x+17,188,letters[i]+'′');
+ });
+ const title=(side?'Secundario':'Primario')+' · '+(star?'Estrella':'Triángulo');
+ return '<figure><figcaption>'+title+'</figcaption><svg viewBox="0 0 320 216" role="img" aria-label="'+title+'"><g font-size="16" font-weight="600" fill="#19384e">'+parts+'</g></svg><div>'+links.join(' · ')+'</div><small>'+(star?'U línea = √3 U fase · I línea = I fase':'U línea = U fase · I línea = √3 I fase')+'</small></figure>';
+}
+function triDiagram(g){
+ const h=connectionGroups[g][2],angle=h*30;
+ return '<div class="windings">'+coils(g,0)+coils(g,1)+'</div><div class="clock3"><svg viewBox="0 0 80 80" aria-label="Reloj de desfase"><circle cx="40" cy="40" r="36" fill="white" stroke="#90a5b4"/>'+Array.from({length:12},(_,i)=>'<path d="M40 4v5" stroke="#668296" transform="rotate('+30*i+' 40 40)"/>').join('')+'<path d="M40 40V10" stroke="#225d77" stroke-width="4"/><path d="M40 40V17" transform="rotate('+angle+' 40 40)" stroke="#ad4d19" stroke-width="3"/></svg><div><b>'+g+' · Hora '+h+'</b><br>'+(h?'El secundario '+(h===1?'retrasa':'adelanta')+' 30°':'Sin desfase')+' · Secuencia directa</div></div>';
+}
+function threeError(s){if(s.bm&&s.hz!==50)return 'La regla de sección de este ejercicio se aplica a 50 Hz.';
+ if(Object.entries(s).some(([k,v])=>!['group','nature'].includes(k)&&(!Number.isFinite(v)||v<0||(!v&&!['percent','pf','fpA','pfb'].includes(k)))))return 'Completa los datos con valores positivos.';
+ if([s.pf,s.fpA,s.pfb].some(v=>v>1)||s.percent>150)return 'Usa cos φ entre 0 y 1 y carga entre 0 y 150 %.';
+ if([s.w1,s.w2].some(v=>v!==undefined&&!Number.isInteger(v)))return 'Las espiras deben ser enteras.';
+ const sn=1000*s.kva;
+ if(s.icc&&Math.abs(s.icc*Math.sqrt(3)*s.ul1/sn-1)>.01)return 'El ensayo requiere corriente nominal. Ajusta I₁N a '+num(sn/Math.sqrt(3)/s.ul1)+' A.';
+ if(s.ucc&&(s.ucc>=s.ul1||s.pcc>sn*s.ucc/s.ul1||s.pcc>Math.sqrt(3)*s.ucc*s.icc)||s.uk>=100||s.pcc>=sn||s.p0>=sn)return 'Datos incompatibles. Revisa Ucc, Pcc y las pérdidas respecto a la potencia nominal.';
+ return '';
+}
+function textbookCase(id,s){
+ return ['t84','t92'].includes(id)&&Object.entries(threeCases[id][1]).every(([k,v])=>s[k]===v);
+}
+function textbookAnswer(id,s,key,v){
+ if(!textbookCase(id,s))return false;
+ if(id==='t84'&&key==='n1')return v===Math.round(s.ul1/(4.44*s.hz*0.00268));
+ return id==='t92'&&key==='q1'&&v===0.7;
+}
+function triSpec(id,s){
+ const R=Math.sqrt(3),[a,b]=connectionGroups[s.group],k1=a==='Y'?R:1,k2=b==='Y'?R:1,
+ S=s.kva*1000,U=s.ul1,V=s.ul2,u=U/k1,v=V/k2,I=S/(R*U),J=S/(R*V),k=s.percent/100;
+ let expected=[],steps=[],extra=[];
+ const put=(name,x,unit,key='q'+expected.length)=>expected.push([key,name+' ('+unit+')',x]);
+ const add=(name,x,unit)=>extra.push(metric(name,x,unit));
+ if(id==='t82'){
+  const group=s.group.slice(0,2);
+  steps.push('Montaje seleccionado: '+group+'. U₁ de fase = '+num(u)+' V.');
+  const ratio=s.w1/s.w2;
+  steps.push('N₁ / N₂ = '+num(ratio)+'. Para cada conexión, pasa de línea a fase en el primario y de fase a línea en el secundario.');
+  for(const g of ['Yy','Dd','Yd','Dy']){
+   const p=U/(g[0]==='Y'?R:1),q=p/ratio,l=q*(g[1]==='y'?R:1);
+   put(g+' · U fase₂',q,'V');put(g+' · U línea₂',l,'V');
+   steps.push(g+' → U₁f = '+num(p)+' V → U₂f = U₁f / a = '+num(q)+' V → U₂L = '+num(l)+' V');
+  }
+ }else if(id==='t83'){
+  put('I₂ línea · a y b',J*k,'A');put('a) P₂',s.kva*k*s.fpA,'kW');put('b) P₂',s.kva*k*s.pfb,'kW');
+  add('I₂ por bobina',k*J*k2/R,'A');
+  steps.push('β = '+num(k)+' · I₂L = β Sₙ / (√3 U₂L) = '+num(k*J)+' A.','P₂ = β Sₙ cos φ. A igual potencia aparente, solo cambia la potencia activa al variar cos φ.');
+ }else if(id==='t84'){
+  const area=Math.sqrt(S/3),flux=s.bm*area/10000,e=4.44*s.hz*flux;
+  put('Sección del núcleo',area,'cm²');put('Φ máximo',flux*1000,'mWb');
+  put('N₁',Math.round(u/e),'espiras','n1');put('N₂',Math.round(v/e),'espiras','n2');
+  steps.push('Estimación didáctica a 50 Hz. S fase = Sₙ / 3 = '+num(S/3)+' VA. Sección (cm²) ≈ √(S fase en VA).','Φmáx = Bmáx · sección · 10⁻⁴ = '+num(flux*1000)+' mWb. Tensión por espira = 4,44 f Φmáx = '+num(e)+' V.');
+  [u,v].forEach((w,i)=>{const j=S/3/w,sec=j/s.dens;put('Diámetro '+(i+1),Math.sqrt(4*sec/Math.PI),'mm');add('I fase '+(i+1),j,'A');steps.push((i?'Secundario':'Primario')+' → U fase = '+num(w)+' V. N = U fase / (4,44 f Φmáx) ≈ '+num(w/e)+'. I fase = S fase / U fase = '+num(j)+' A. Sección de cobre = I fase / J = '+num(sec)+' mm². d = √(4 · sección / π).')});
+ }else if(id==='t85'){
+  const flux=u/(4.44*s.hz*s.w1),emf=u*s.w2/s.w1;
+  put('Φ máximo',1000*flux,'mWb');put('E₂ por fase',emf,'V');put('U₂ de línea',emf*k2,'V');
+  steps.push('U₁f = '+num(u)+' V. Φmáx = U₁f / (4,44 f N₁).','E₂f = 4,44 f N₂ Φmáx = U₁f N₂ / N₁. U₂L = '+(b==='Y'?'√3 · E₂f':'E₂f')+'.');
+ }else if(['t91','t92','t93'].includes(id)){
+  const z=s.uk??100*s.ucc/U,r=100*s.pcc/S,x=Math.sqrt(Math.max(0,z*z-r*r));
+  if(id!=='t93'){
+   if(id==='t91')put('ucc',z,'%');
+   add('uR',r,'%');add('uX',x,'%');
+   steps.push('I₁N = Sₙ / (√3 U₁L) = '+num(I)+' A. Ensayo a corriente nominal. ucc = 100 Ucc / U₁L = '+num(z)+' %.','uR = 100 Pcc / Sₙ = '+num(r)+' %. uX = √(ucc² − uR²) = '+num(x)+' %.','Kapp · β = '+num(k)+'. Δu = β (uR cos φ ± uX √(1 − cos² φ)). Se suma en inductiva y se resta en capacitiva.');
+   function reg(p,cap,label){const drop=k*(r*p+(cap?-1:1)*x*Math.sqrt(1-p*p));put(label,drop,'%');steps.push(label+' = '+num(k)+' × ('+num(r*p)+(cap?' − ':' + ')+num(x*Math.sqrt(1-p*p))+') = '+num(drop)+' %.');return drop}
+   if(id==='t92'){reg(s.fpA,false,'a) Inductiva');reg(s.pfb,true,'b) Capacitiva')}
+   else{let drop=reg(s.pf,s.nature==='cap','Regulación');put('U₂ línea en carga',V*(1-drop/100),'V');add('Caída de línea',V*drop/100,'V');steps.push('U₂L ≈ U₂₀ (1 − Δu / 100).')}
+  }
+  if(id!=='t92'){
+   put('Icc secundaria',100*J/z,'A');put('Scc',100*s.kva/z,'kVA');
+   steps.push('I₂N = Sₙ / (√3 U₂₀) = '+num(J)+' A. Con red ideal, Icc₂ = I₂N · 100 / ucc y Scc = Sₙ · 100 / ucc.');
+  }
+ }else{
+  const optimum=Math.sqrt(s.p0/s.pcc),pf=id==='t95'?1:s.pf,P=S*k*s.pf,loss=s.pcc*k*k,maxP=S*optimum*pf;
+  put('Rendimiento',100*P/(P+loss+s.p0),'%');put(id==='t95'?'P₂ óptima':'S óptima',s.kva*optimum,id==='t95'?'kW':'kVA');put('η máximo',100*maxP/(maxP+2*s.p0),'%');
+  add('Carga óptima',optimum*100,'%');add('Pérdidas en cobre',loss,'W');add('P₂ útil',P/1000,'kW');
+  if(s.icc)steps.push('I₁N = Sₙ / (√3 U₁L) = '+num(I)+' A. Pcc corresponde a plena carga.');
+  steps.push('Modelo a tensión nominal. P₂ = β Sₙ cos φ = '+num(P)+' W. Pcu = β² Pcc = '+num(loss)+' W. η = 100 P₂ / (P₂ + P₀ + Pcu).','El máximo ocurre al igualarse Pcu y P₀. β óptima = √(P₀ / Pcc) = '+num(optimum)+'. S óptima = β óptima Sₙ.','Con cos φ = '+num(pf)+', P₂ óptima = '+num(maxP/1000)+' kW. ηmáx = 100 P₂ óptima / (P₂ óptima + 2 P₀).');
+ }
+ if(textbookCase(id,s))steps.push(id==='t84'?'Trasancos redondea primero el flujo a 2,68 mWb y obtiene 639 espiras. Con el flujo sin redondear resultan 638. Se aceptan las dos respuestas.':'El libro da 0,7 % al redondear la regulación capacitiva a una décima. También se admite ese valor.');
+ return {expected,extra,diagram:triDiagram(s.group),task:threeCases[id][2],solution:steps.join('<br>')+'<hr>'+expected.map(([,label,x])=>label+' = <b>'+num(x)+'</b>').join(' · ')};
+}
+function studyRender(id,s){
+ const error=threeError(s);
+ $('sectionTitle').textContent=tab==='trifasico'?threeCases[id][0]:'Ejercicios · '+excNames[id];
+ if(error){$('fieldstatus').textContent=error;$('metrics').innerHTML='';$('diagram').innerHTML=triDiagram(s.group);$('explanation').textContent=error;$('formulas').textContent='—';return}
+ if(tab==='ejercicio')return renderExercises(s);
+ if(id==='plate'){$('sectionTitle').textContent=titles.trifasico;return renderThree(s)}
+ const q=triSpec(id,s);
+ $('diagram').innerHTML=q.diagram;
+ $('metrics').innerHTML=q.expected.map(([,l,x])=>metric(l,x).replace('class="metric"',id==='t82'&&l.startsWith(s.group.slice(0,2))?'class="metric selected3"':'class="metric"')).join('')+q.extra.join('');
+ $('explanation').textContent=q.task;
+ $('formulas').innerHTML=q.solution;
 }
 function renderThree(s){
   const [g1,g2,h]=connectionGroups[s.group],f1=g1==='Y'?Math.sqrt(3):1,f2=g2==='Y'?Math.sqrt(3):1;
   const u1=s.ul1/f1,u2=u1/s.turns,ul2=u2*f2,i1=s.kva*1000/(Math.sqrt(3)*s.ul1),i2=s.kva*1000/(Math.sqrt(3)*ul2);
-  const angle=h*Math.PI/6, shift=h===11?'BT adelanta 30°':h===1?'BT retrasa 30°':'Sin desfase';
+  const shift=h===11?'BT adelanta 30°':h===1?'BT retrasa 30°':'Sin desfase';
   $('metrics').innerHTML=metric('U de línea en BT',ul2,'V')+metric('Relación de línea',s.ul1/ul2)+metric('U bobina AT',u1,'V')+metric('U bobina BT',u2,'V')+metric('I línea AT',i1,'A')+metric('I línea BT',i2,'A')+metric('I bobina AT',i1*f1/Math.sqrt(3),'A')+metric('I bobina BT',i2*f2/Math.sqrt(3),'A');
-  $('diagram').innerHTML=`<svg viewBox="0 0 640 181" role="img" aria-label="Conexiones AT y BT y reloj de ${s.group}">${windingSketch(g1,100,false)}${windingSketch(g2,315,s.group.includes('n'))}<g fill="none" stroke="#a2b3bf"><circle cx="533" cy="85" r="51"/>${Array.from({length:12},(_,i)=>`<path transform="rotate(${i*30} 533 85)" d="M533 34v5"/>`).join('')}</g><path d="M533 85V36" stroke="#226781" stroke-width="4"/><path d="M533 85L${533+40*Math.sin(angle)} ${85-40*Math.cos(angle)}" stroke="#b65c24" stroke-width="4"/><g text-anchor="middle" fill="#294052" font-size="15"><text x="100" y="159">AT · ${g1==='Y'?'estrella':'triángulo'}</text><text x="315" y="159">BT · ${g2==='Y'?'estrella':'triángulo'}</text><text x="533" y="159">${s.group} · hora ${h}</text></g></svg>`;
+  $('diagram').innerHTML=triDiagram(s.group);
   $('explanation').textContent=shift+' respecto de AT (secuencia directa). El reloj compara tensiones homólogas. '+(s.group.includes('n')?'La n indica que el neutro de BT sale a un borne.':'El grupo elegido no indica borne de neutro en BT.');
   $('formulas').innerHTML='Estrella: Uᴸ = √3 Udev e Iᴸ = Idev. Triángulo: Uᴸ = Udev e Iᴸ = √3 Idev.<br>Udev,BT = Udev,AT / a · Uᴸ,BT = '+(g2==='Y'?'√3 · Udev,BT':'Udev,BT')+'<br>Sₙ = √3 Uᴸ Iᴸ = 3 Udev Idev. Las corrientes mostradas corresponden a plena carga.';
 }
 
-function activeState(){return tab==='ejercicio'?exStates[excType]:states[tab]}
+function activeState(){if(tab==='trifasico')return models[mode];return tab==='ejercicio'?exStates[excType]:states[tab]}
 
 function num(v){if(!Number.isFinite(v))return '—';const abs=Math.abs(v);return abs>0&&abs<.001?v.toExponential(2):Number(v.toPrecision(5)).toLocaleString('es-ES',{maximumFractionDigits:4})}
 function metric(k,v,unit=''){return `<div class="metric"><div class="key">${k}</div><div class="val">${num(v)} ${unit}</div></div>`}
@@ -156,26 +295,32 @@ function inputs(){
   }
   $('fields').append(info);
  }
+ threeControls();
  for(const [k,v] of Object.entries(data)){
   const wrapper=document.createElement('div'),label=document.createElement('label');
-  const names=(tab==='vacio'||(tab==='ejercicio'&&excType==='vacio'))?{v:'Voltímetro V₁',i:'Amperímetro I₀',p:'Vatímetro P₀'}:(tab==='corto'||(tab==='ejercicio'&&excType==='corto'))?{v:'Voltímetro V₁cc',i:'Amperímetro I₁N',p:'Vatímetro Pcc'}:{};
+  const names=threeActive()&&k==='ul2'?{ul2:'Tensión secundaria de línea U₂₀'}:(tab==='vacio'||(tab==='ejercicio'&&excType==='vacio'))?{v:'Voltímetro V₁',i:'Amperímetro I₀',p:'Vatímetro P₀'}:(tab==='corto'||(tab==='ejercicio'&&excType==='corto'))?{v:'Voltímetro V₁cc',i:'Amperímetro I₁N',p:'Vatímetro Pcc'}:{};
   label.textContent=names[k]||labels[k][0];label.htmlFor='f_'+k;
   if(k==='nature'||k==='group'){
-   const choices=k==='nature'?{ind:'Inductiva (en retraso)',cap:'Capacitiva (en adelanto)'}:Object.fromEntries(Object.keys(connectionGroups).map(g=>[g,g]));
+   const choices=k==='nature'?{ind:'Inductiva (en retraso)',cap:'Capacitiva (en adelanto)'}:groupNames;
    wrapper.append(label,choiceField(k,choices,data));$('fields').append(wrapper);continue;
   }
   const inp=document.createElement('input');inp.type='number';inp.id='f_'+k;inp.step='any';inp.value=v;
   if(k!=='x')inp.min='0';
   if(k==='pf')inp.max='1';
   if(k==='percent')inp.max='150';
-  inp.addEventListener('input',()=>{data[k]=inp.valueAsNumber;if(k==='percent'&&$('loadSlider')&&Number.isFinite(data[k]))$('loadSlider').value=inp.value;reveal=false;render()});
+  inp.addEventListener('input',()=>{if(tab==='ejercicio'&&threeActive())excAnswers[excType]={};data[k]=inp.valueAsNumber;if(k==='percent'&&$('loadSlider')&&Number.isFinite(data[k]))$('loadSlider').value=inp.value;reveal=false;render()});
   wrapper.append(label,inp);
   if(labels[k][1]){let note=document.createElement('div');note.className='fieldnote';note.textContent=labels[k][1];wrapper.append(note)}
-  if(k==='percent' && tab==='carga'){
+  if(k==='percent' && (tab==='carga'||tab==='trifasico')){
    const slider=document.createElement('input');slider.type='range';slider.min=0;slider.max=150;slider.step=1;slider.value=v;slider.id='loadSlider';slider.setAttribute('aria-label','Ajustar el régimen de carga en porcentaje');
    slider.oninput=()=>{inp.value=slider.value;data[k]=slider.valueAsNumber;render()};wrapper.append(slider);
   }
   $('fields').append(wrapper)
+ }
+ if(threeActive()){
+  const id=threeActive();
+  $('context').textContent='Sistema equilibrado. Tensiones de línea y potencia total trifásica. '+(id==='t84'?'Regla empírica para 50 Hz. Usa 4,44 y π sin redondear los pasos intermedios.':id==='t85'?'Usa 4,44 para la f.e.m. senoidal.':id.startsWith('t9')?'Ensayo de CC a corriente nominal. '+(data.icc?'Medidas en el primario. Se admite un 1 % de redondeo en la corriente. ':'')+(['t94','t95'].includes(id)?'Conexión ilustrativa. El rendimiento se calcula a tensión nominal.':''):'Modelo ideal. Las espiras se indican por fase.');
+  return;
  }
  $('context').textContent=tab==='ejercicio'?excContexts[excType]:contexts[tab];
 }
@@ -356,7 +501,7 @@ function plotFluxChart(s,phase){
  for(const [color,y] of [['#2574aa',yPhi(phase)],['#b47b35',yE1(phase)],['#277c68',yE2(phase)]]){ctx.fillStyle=color;ctx.beginPath();ctx.arc(cursor,y,5,0,Math.PI*2);ctx.fill()}
  $('legend').innerHTML='<span class="pill" style="border-left:4px solid #2574aa">Φ(t) (mWb)</span><span class="pill" style="border-left:4px solid #b47b35">e₁(t) (escala relativa)</span><span class="pill" style="border-left:4px solid #277c68">e₂(t) (misma escala)</span>';
 }
-function exerciseSpec(kind,s){
+function exerciseSpec(kind,s){if(threeCases[kind])return triSpec(kind,s);
  if(kind==='carga'){
   const v=loadResult(s);
   return {task:'Con los dos ensayos referidos al primario y el régimen indicado, calcula la caída con signo por Kapp, la tensión secundaria, las pérdidas en carga y el rendimiento. Usa U₂ en carga para hallar P₂.',expected:[['drop','Caída ΔU₂ (V)',v.drop],['voltage','U₂ en carga (V)',v.voltage],['loss','Pérdidas en carga (W)',v.copper],['eta','Rendimiento (%)',v.eta]],diagram:drawTrafo(),solution:loadFormula(s,v)};
@@ -389,16 +534,18 @@ function renderExercises(s){
  const inputs=spec.expected.map(([key,label])=>`<div><label for="answer_${key}">${label}</label><input type="text" inputmode="decimal" id="answer_${key}" autocomplete="off" placeholder="Tu respuesta"></div>`).join('');
  $('explanation').innerHTML=`<div class="quiz-question"><strong>Enunciado:</strong> ${spec.task}</div><div class="quiz-grid">${inputs}</div><div class="actions"><button class="action" id="quizCheck" type="button">Comprobar respuestas</button><button class="action secondary" id="quizReveal" type="button">${reveal?'Ocultar':'Mostrar'} resolución</button></div><div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>${spec.warning?`<div class="note warning">${spec.warning}</div>`:''}`;
  $('formulas').innerHTML=reveal?`<div class="quiz-formula">${spec.solution}</div>`:'<span class="status">La resolución aparece al pulsar «Mostrar resolución». Tolerancia de comprobación: ±1 % (números de espiras: exactos).</span>';
+ if(!reveal&&textbookCase(kind,s))$('formulas').append(' También se admite el redondeo de Trasancos.');
  const ans=excAnswers[kind];for(const [key] of spec.expected){const el=$('answer_'+key);if(Number.isFinite(ans[key]))el.value=String(ans[key]);el.oninput=()=>{const val=el.value.trim().replace(',','.');ans[key]=val!==''&&Number.isFinite(Number(val))?Number(val):null;};}
- $('quizCheck').onclick=()=>{let correct=0,missing=0;for(const [key,label,target] of spec.expected){const v=ans[key];if(!Number.isFinite(v)){missing++;continue;}const exact=key==='n1'||key==='n2';if(exact?v===target:Math.abs(v-target)<=.01*Math.max(Math.abs(target),1e-8))correct++;}const el=$('quizFeedback');el.className='quiz-feedback '+(correct===spec.expected.length?'correct':'incorrect');el.textContent=`${correct} de ${spec.expected.length} respuestas correctas.${missing?` Faltan ${missing} respuesta(s).`:''} (Margen ±1 %, salvo espiras.)`;};
+ $('quizCheck').onclick=()=>{let correct=0,missing=0;for(const [key,label,target] of spec.expected){const v=ans[key];if(!Number.isFinite(v)){missing++;continue;}const exact=key==='n1'||key==='n2';if(textbookAnswer(kind,s,key,v)||(exact?v===target:Math.abs(v-target)<=.01*Math.max(Math.abs(target),1e-8)))correct++;}const el=$('quizFeedback');el.className='quiz-feedback '+(correct===spec.expected.length?'correct':'incorrect');el.textContent=`${correct} de ${spec.expected.length} respuestas correctas.${missing?` Faltan ${missing} respuesta(s).`:''} (Margen ±1 %, salvo espiras.)`;};
  $('quizReveal').onclick=()=>{reveal=!reveal;render()};
 }
 function plot(lines){const canvas=$('chart'),ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height,pad={l:65,r:18,t:22,b:38};ctx.clearRect(0,0,W,H);ctx.fillStyle='white';ctx.fillRect(0,0,W,H);let ext=Math.max(1,...lines.map(o=>Math.abs(o.amplitude)))*1.15;const xp=t=>pad.l+(W-pad.l-pad.r)*t/(4*Math.PI),yp=v=>H/2-v/ext*(H-pad.t-pad.b)/2;ctx.lineWidth=1;ctx.strokeStyle='#e2e8f0';for(let k=-2;k<=2;k++){let y=yp(k*ext/2);ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke()}ctx.strokeStyle='#64748b';ctx.beginPath();ctx.moveTo(pad.l,pad.t);ctx.lineTo(pad.l,H-pad.b);ctx.moveTo(pad.l,H/2);ctx.lineTo(W-pad.r,H/2);ctx.stroke();ctx.fillStyle='#526276';ctx.font='15px Arial';ctx.fillText('0',45,H/2-5);ctx.fillText('ωt',W-30,H-14);['0','π','2π','3π','4π'].forEach((x,j)=>ctx.fillText(x,pad.l+j*(W-pad.l-pad.r)/4-6,H-14));lines.forEach(o=>{ctx.strokeStyle=o.color;ctx.lineWidth=3;ctx.beginPath();for(let j=0;j<=550;j++){let t=4*Math.PI*j/550,x=xp(t),y=yp(o.amplitude*Math.sin(t+o.phase));if(!j)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke()});$('legend').innerHTML=lines.map(o=>`<span class="pill" style="border-left:4px solid ${o.color}">${o.label}</span>`).join('');}
 function render(){const s=activeState();$('sectionTitle').textContent=titles[tab];$('graphPanel').classList.toggle('hidden',['equiv','ejercicio','vacio','corto','carga','trifasico'].includes(tab));$('graphTitle').textContent=tab==='flujo'?'Flujo y tensiones inducidas · señales instantáneas':'Ondas de tensión';$('fieldstatus').textContent='';const liveLoad=tab==='carga'?{...testReadings(),...s}:tab==='ejercicio'&&excType==='carga'?s:null;
-if(liveLoad||tab==='trifasico'){
- const error=liveLoad?loadError(liveLoad):(![s.ul1,s.turns,s.kva].every(v=>Number.isFinite(v)&&v>0)?'Introduce tensiones, relación de espiras y potencia mayores que cero.':'');
+if(threeActive())return studyRender(threeActive(),s);
+if(liveLoad){
+ const error=loadError(liveLoad);
  if(error){$('fieldstatus').textContent=error;$('metrics').innerHTML='';$('diagram').innerHTML='';$('explanation').textContent='Corrige los parámetros para recalcular.';$('formulas').textContent='—';return;}
- if(tab==='trifasico')renderThree(s);else if(tab==='carga')renderLoad(liveLoad);else renderExercises(s);
+ if(tab==='carga')renderLoad(liveLoad);else renderExercises(s);
  return;
 }
 if(!valid(s)){$('metrics').innerHTML='';$('diagram').innerHTML='';$('explanation').textContent='Introduce valores válidos y positivos para tensiones, corrientes, número de espiras y cargas.';$('formulas').textContent='—';return}let m='',diag='',note='',formula='',lines=[];if(tab==='ejercicio'){renderExercises(s);return;}
@@ -410,5 +557,5 @@ if(tab==='equiv'){let a=s.n1/s.n2,r2p=a*a*s.r2,x2p=a*a*s.x2;m=metric('a = N₁/N
 if(tab==='vacio'){let pf=s.p/(s.v*s.i);if(pf>1+1e-10){$('fieldstatus').textContent='Lecturas incompatibles: P debe ser ≤ V · I.';$('metrics').innerHTML='';$('diagram').innerHTML=drawInstruments(tab);$('explanation').textContent='Revisa los tres instrumentos.';$('formulas').textContent='P ≤ V · I';return}pf=Math.min(1,pf);let ia=s.p/s.v,im=Math.sqrt(Math.max(0,s.i*s.i-ia*ia)),rc=s.v/ia,xm=im===0?Infinity:s.v/im;m=metric('cos φ₀',pf)+metric('IFe',ia,'A')+metric('Iμ',im,'A')+metric('RFe',rc,'Ω')+metric('Xm',xm,'Ω')+metric('Q₀',s.v*im,'var');diag=drawInstruments(tab)+drawTestEquivalent('vacio',{rc,xm})+fasorVacio(ia,im);formula='P₀ ≈ PFe = V₁ · I₀ · cos φ₀<br>cos φ₀ = P₀ / (V₁ · I₀)<br>IFe = I₀ · cos φ₀ = P₀ / V₁<br>Iμ = I₀ · sen φ₀ = √(I₀² − IFe²)<br>RFe ≈ V₁ / IFe = V₁² / P₀<br>Xμ ≈ V₁ / Iμ';note='Siguiendo la figura de referencia, A₁ mide I₀, V₁ mide la tensión del primario y W mide P₀. En vacío la potencia medida se aproxima a las pérdidas en el hierro, despreciando las pequeñas pérdidas en cobre del devanado alimentado. Si Im = 0, Xm tiende a infinito.';}
 if(tab==='corto'){let pf=s.p/(s.v*s.i);if(pf>1+1e-10){$('fieldstatus').textContent='Lecturas incompatibles: P debe ser ≤ V · I.';$('metrics').innerHTML='';$('diagram').innerHTML=drawInstruments(tab);$('explanation').textContent='Revisa los tres instrumentos.';$('formulas').textContent='P ≤ V · I';return}pf=Math.min(1,pf);let z=s.v/s.i,r=s.p/(s.i*s.i),x=Math.sqrt(Math.max(0,z*z-r*r));m=metric('Zcc',z,'Ω')+metric('Rcc',r,'Ω')+metric('Xcc',x,'Ω')+metric('cos φcc',pf)+metric('Pcu ≈ Pcc',s.p,'W');diag=drawInstruments(tab)+drawTestEquivalent('corto',{r,x})+fasorCorto(r,x,s.i);formula='Pcc = V₁cc · I₁N · cos φcc<br>cos φcc = Pcc / (V₁cc · I₁N)<br>Zcc = V₁cc / I₁N<br>VRcc = V₁cc · cos φcc = I₁N · Rcc<br>VXcc = V₁cc · sen φcc = I₁N · Xcc<br>Rcc = Pcc / I₁N²<br>Xcc = √(Zcc² − Rcc²)';note='Siguiendo la figura de referencia, A₁ mide I₁N, V₁ mide V₁cc, W mide Pcc y A₂ mide I₂. Al alimentar con tensión reducida, se aproxima la potencia medida a las pérdidas en cobre. La tensión se incrementa hasta alcanzar la corriente nominal. No simula un cortocircuito conectado directamente a la red.';}
 $('metrics').innerHTML=m;$('diagram').innerHTML=diag;$('explanation').innerHTML=note;$('formulas').innerHTML=formula;if(lines.length)plot(lines);if(tab==='flujo'){const pause=$('fluxPause'),restart=$('fluxRestart');if(pause)pause.onclick=()=>{fluxPaused=!fluxPaused;pause.textContent=fluxPaused?'Reanudar animación':'Pausar animación'};if(restart)restart.onclick=()=>{fluxPhase=0;fluxLastTime=0};if(!fluxActive)startFlux();}}
-tabs.forEach(b=>b.addEventListener('click',()=>{if(tab==='flujo')stopFlux();tab=b.dataset.tab;reveal=false;tabs.forEach(x=>x.classList.toggle('active',x===b));inputs();render()}));$('reset').onclick=()=>{if(tab==='ejercicio'){exStates[excType]=structuredClone(excDefaults[excType]);excAnswers[excType]={};}else states[tab]=structuredClone(defaults[tab]);if(tab==='flujo'){fluxPhase=0;stopFlux();}reveal=false;inputs();render()};inputs();render();
+tabs.forEach(b=>b.addEventListener('click',()=>{if(tab==='flujo')stopFlux();tab=b.dataset.tab;reveal=false;tabs.forEach(x=>x.classList.toggle('active',x===b));inputs();render()}));$('reset').onclick=()=>{if(tab==='ejercicio'){exStates[excType]=structuredClone(excDefaults[excType]);excAnswers[excType]={};}else if(tab==='trifasico'){models[mode]={...threeCases[mode][1]};if(mode==='plate')states.trifasico=models.plate;}else states[tab]=structuredClone(defaults[tab]);if(tab==='flujo'){fluxPhase=0;stopFlux();}reveal=false;inputs();render()};inputs();render();
 </script></body></html>
